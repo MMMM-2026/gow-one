@@ -126,5 +126,5 @@
     const box = roll.m[await handle(roll.salt, ph, dob)]; if (!box) return null;
     try { const k = await keyFrom(ph + '|' + dob, unb64(roll.salt), ITER_MEMBER); const o = await unlock(box, k); return o.member; } catch (e) { return null; }
   }
-  root.RollKit = { parse, build, openPastor, openMember, phone, ymd, GIFTS };
+  root.RollKit = { parse, build, openPastor, openMember, phone, ymd, GIFTS, handle };
 })(typeof window !== 'undefined' ? window : globalThis);

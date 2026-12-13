@@ -137,6 +137,10 @@ a.ghost{display:inline-block;text-decoration:none}
 .circ{display:grid;gap:3px;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;color:var(--ink);min-height:44px}.circ span{color:var(--soft);font-size:15px}
 .circ[aria-pressed=true]{border:2px solid var(--wine2);background:light-dark(#fbf3ec,#2a1a20)}.circ em{font-style:normal;font-weight:700;color:var(--wine2);font-size:14px}
 textarea.field{resize:vertical;font:16px Figtree,sans-serif}.svh{border:2px solid var(--gold)}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ffffffaa;flex:none}.ini{display:grid;place-items:center;background:#ffffff22;color:#fff;font-weight:700;font-size:15px}
+.wel{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.avb{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}.avb.ini{background:light-dark(#f8f1e4,#2f2026);color:var(--wine2);font:400 30px Marcellus,serif}
+.mav{grid-template-columns:auto 1fr!important;align-items:center;gap:12px!important}.avs{width:40px;height:40px;border-radius:50%;object-fit:cover}.avs.ini{background:light-dark(#f8f1e4,#2f2026);color:var(--wine2);font-size:14px}
+.avbig{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);display:block;margin-bottom:10px}
 .pv{margin-top:10px;padding:12px;border-radius:12px;background:light-dark(#f8f1e4,#2f2026)}.pv p{margin:4px 0}
 .dvc{display:grid;gap:4px;width:100%;text-align:left;border:0;border-radius:18px;padding:16px 18px;margin-bottom:14px;color:#fff;background:linear-gradient(150deg,var(--d1),var(--d2));box-shadow:0 10px 24px -14px #0008}.dvc b{font:400 21px/1.25 Marcellus,serif}.dvc span:last-child{font-size:14px;color:#f3dcc9}
 .dev{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:14px}
@@ -263,7 +267,7 @@ function signin(){
  $('#f').onsubmit=async e=>{e.preventDefault();const b=$('#go');b.disabled=true;b.textContent='Opening…';$('#err').textContent='';$('#nf').innerHTML='';
   try{const r=await getRoll(true),m=await RollKit.openMember(r,$('#ph').value,$('#db').value);
    if(!m){if(!RollKit.phone($('#ph').value)){$('#err').textContent='Please enter a 10-digit mobile number, for example 071 234 5678.'}else{$('#nf').innerHTML=`<div class="nf"><b>We could not find you on the roll.</b><p>Check that the number and date of birth are the ones you gave in the survey. If you have not completed the survey, please do it now. If you completed it recently, your name appears once the new responses are added.</p>${svy('Complete the membership survey','btn')}</div>`}}
-   else{me={name:m.name,role:'member',real:true,m,cls:m.cls||'To be confirmed',aux:m.aux.join(', ')||'None given',status:m.status,band:'',give:null,sundays:null};tab='home';warned=false;$('#wm').textContent=(me.name+'   ').repeat(400);app();return}
+   else{me={name:m.name,role:'member',real:true,m,cls:m.cls||'To be confirmed',aux:m.aux.join(', ')||'None given',status:m.status,band:'',give:null,sundays:null};tab='home';warned=false;$('#wm').textContent=(me.name+'   ').repeat(400);app();myPhoto();return}
   }catch(x){$('#err').textContent='The roll could not be opened. Check your connection and try again.'}
   b.disabled=false;b.textContent='Open'};
  $('#bk').onclick=door;
@@ -281,7 +285,7 @@ function pastorIn(){
  const open=async k=>{const b=$('#go');b.disabled=true;b.textContent='Opening…';$('#err').textContent='';
   try{const r=await getRoll(true),p=await RollKit.openPastor(r,k);
    if(!p){$('#err').textContent='That key does not open the roll.';ls.set(KEYNAME,null)}
-   else{PR=p;ls.set(KEYNAME,$('#keep').checked?k:null);const pm=p.members.find(m=>m.pastor);me={name:pm?pm.name:CH.pastor,role:'pastor',real:true,pass:k,cls:'Pastor in charge',aux:'Ex officio, all boards',status:'Pastor'};tab='roll';rsel=null;rq='';rc='';warned=false;$('#wm').textContent=(me.name+'   ').repeat(400);app();return}
+   else{PR=p;ls.set(KEYNAME,$('#keep').checked?k:null);const pm=p.members.find(m=>m.pastor);me={name:pm?pm.name:CH.pastor,role:'pastor',real:true,pass:k,cls:'Pastor in charge',aux:'Ex officio, all boards',status:'Pastor'};tab='roll';rsel=null;rq='';rc='';warned=false;$('#wm').textContent=(me.name+'   ').repeat(400);app();rollPhotos();return}
   }catch(x){$('#err').textContent='The roll could not be opened. Check your connection and try again.'}
   b.disabled=false;b.textContent='Open the roll'};
  $('#pf').onsubmit=e=>{e.preventDefault();open($('#pk').value)};
@@ -294,7 +298,7 @@ const row=(a,b)=>b?`<div class="row"><span class="lbl">${esc(a)}</span><b class=
 const T=v=>v?esc(v):'';
 const list=a=>a&&a.length?a.map(esc).join('<br>'):'';
 function homeReal(){const m=me.m;return `
- <div class="card"><div class="lbl">${esc(CH.church)}</div><h3 style="font-size:24px;margin-top:4px">Welcome, ${esc(m.name)}</h3><p class="lbl" style="margin:0">You are on the roll. Notices from your pastor will appear here.</p></div>
+ <div class="card wel">${avatar(m,me.photo,'avb')}<div><div class="lbl">${esc(CH.church)}</div><h3 style="font-size:24px;margin-top:4px">Welcome, ${esc(m.name)}</h3><p class="lbl" style="margin:0 0 8px">You are on the roll.</p>${API?`<button class="ghost sm" id="phb">${me.photo?'Change my photo':'Add my photo'}</button><input type="file" id="phf" accept="image/*" hidden>`:''}</div></div>
  <div class="card"><h3>Your place</h3>${row('Class',m.cls?T(m.cls):'To be confirmed by the pastor')}${LEAD[m.cls]?row('Class leader',esc(LEAD[m.cls])):''}${row('Membership',`<span class="tag">${T(m.status)}</span>`)}${row('Auxiliaries',list(m.aux)||'None given')}${row('Office',list(m.office))}${row('Would love to serve',list(m.serve))}</div>
  <div class="card"><h3>My details</h3>${row('Mobile',T(m.mobile))}${row('WhatsApp',T(m.whatsapp))}${row('Email',T(m.email))}${row('Address',T(m.address))}${row('Date of birth',fmt(m.dob))}${row('Baptised',T(m.baptised))}${row('Joined the AME Church',T(m.ameYear))}${row('Joined '+CH.short,T(m.localYear))}${row('Full member since',T(m.fullYear))}${row('Marital status',T(m.marital))}${row('Children under 18',list(m.kids))}${row('Favourite scripture',T(m.scripture))}${row('Favourite hymn',T(m.hymn))}
  <p class="lbl" style="margin:12px 0 10px">Something to correct? Change it here. No need to fill in the survey again.</p><button class="ghost" id="upd">Update my details</button></div>`}
@@ -315,10 +319,10 @@ function rollTab(){const all=PR.members;if(rsel!=null)return sheet(all[rsel]);co
  <div class="card"><h3>Gifts on the roll</h3><p class="lbl" style="margin:0 0 6px">Members who answered "Definitely true".</p>${bars(RollKit.GIFTS.map(g=>[g,mem.filter(m=>m.gifts[g]>=5).length]))}</div>
  <div class="card"><h3>Where members would love to serve</h3>${bars(counts(mem,m=>m.serve))}</div>`}
 function rlist(){const all=PR.members,q=rq.toLowerCase().replace(/\s/g,'');const hit=all.filter(m=>(!rc||(rc==='-'?!m.cls:m.cls===rc))&&(!q||(m.name+m.mobile+m.whatsapp+m.address+m.email).toLowerCase().replace(/\s/g,'').includes(q)));
- return hit.length?hit.map(m=>`<button class="mrow" data-i="${all.indexOf(m)}"><b>${esc(m.name)}${m.pastor?' <span class="tag">Pastor</span>':''}</b><span class="lbl">${esc([m.cls||'Class to be confirmed',m.status,m.mobile].filter(Boolean).join(' · '))}</span></button>`).join(''):'<p class="lbl">No one matches.</p>'}
+ return hit.length?hit.map(m=>`<button class="mrow mav" data-i="${all.indexOf(m)}">${avatar(m,phOf(m),'avs')}<span style="display:grid;gap:2px"><b>${esc(m.name)}${m.pastor?' <span class="tag">Pastor</span>':''}</b><span class="lbl">${esc([m.cls||'Class to be confirmed',m.status,m.mobile].filter(Boolean).join(' · '))}</span></span></button>`).join(''):'<p class="lbl">No one matches.</p>'}
 function sheet(m){const tel=m.mobile?`<a href="tel:${m.mobile}">${m.mobile}</a>`:'',wa=n=>`<a href="https://wa.me/27${n.slice(1)}">${n}</a>`;return `
  <button class="ghost" id="back" style="margin-bottom:12px">Back to the roll</button>
- <div class="card"><h3 style="font-size:24px">${esc(m.name)}</h3><p style="margin:4px 0 0"><span class="tag">${T(m.status)}</span> <span class="tag">${m.cls?T(m.cls)+(LEAD[m.cls]?' · '+esc(LEAD[m.cls]):''):'Class to be confirmed'}</span></p>
+ <div class="card">${phOf(m)?`<img class="avbig" src="${phOf(m)}" alt="">`:''}<h3 style="font-size:24px">${esc(m.name)}</h3><p style="margin:4px 0 0"><span class="tag">${T(m.status)}</span> <span class="tag">${m.cls?T(m.cls)+(LEAD[m.cls]?' · '+esc(LEAD[m.cls]):''):'Class to be confirmed'}</span></p>
  ${m.flags.length?`<div class="nfl">${m.flags.map(f=>`<p>${esc(f)}</p>`).join('')}</div>`:''}</div>
  <div class="card"><h3>Contact</h3>${row('Mobile',tel)}${row('WhatsApp',m.whatsapp?wa(m.whatsapp):(m.mobile?wa(m.mobile):''))}${row('Email',m.email?`<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>`:'')}${row('Address',T(m.address))}${row('Emergency contact',T(m.emergency))}</div>
  <div class="card"><h3>Household</h3>${row('Date of birth',m.dob?fmt(m.dob)+(m.age!=null?' · '+m.age:''):'')}${row('Gender',T(m.gender))}${row('Marital status',T(m.marital))}${row('Wedding date',fmt(m.wedding))}${row('Spouse',T(m.spouse))}${row('Spouse on the roll',T(m.spouseMember))}${row('Children under 18',list(m.kids))}${row('Children 18 and over, not members',list(m.adultKids))}</div>
@@ -542,6 +546,17 @@ function bindPost(){const c=$('#pchk');if(!c)return;c.onclick=()=>{const v=parse
  $('#pvw').innerHTML=`<div class="pv">${ok?'':'<p style="color:var(--warn)">I could not find all four parts. Check the headings.</p>'}<p><b>${esc(v.ref||'No scripture reference')}</b></p><p class="lbl">${esc(v.scripture).slice(0,140)}…</p><p class="lbl">Word: ${esc(v.word).slice(0,90)}…</p><p class="lbl">Prayer: ${esc(v.prayer).slice(0,90)}…</p><p><b>Declaration:</b> ${esc(v.decl)}</p>${ok?`<button class="big" id="ppost" style="width:100%" ${API?'':'disabled'}>Post for ${esc(fmt($('#pdd').value))}</button>`:''}</div>`;
  const pp=$('#ppost');if(pp)pp.onclick=async()=>{pp.disabled=true;pp.textContent='Posting…';try{const j=await apiPost({action:'postDevotion',key:me.pass,devotion:{d:$('#pdd').value,...v}});if(j.ok){$('#pvw').innerHTML=`<p class="tag" style="margin-top:8px">Posted. It opens on ${esc(fmt($('#pdd').value))} at 05:00.</p>`;$('#ptx').value='';DEV=null}else{pp.disabled=false;pp.textContent='Try again';$('#pvw').insertAdjacentHTML('afterbegin',`<p style="color:var(--warn)">${esc(j.error||'Not posted')}</p>`)}}catch(e){pp.disabled=false;pp.textContent='Try again'}}}}
 
+/* ---- Profile photos ---- */
+let PH={};
+const ini=m=>((m.first||'')[0]||'')+((m.surname||'')[0]||'');
+const avatar=(m,img,cls)=>img?`<img class="${cls||'av'}" src="${img}" alt="">`:`<span class="${cls||'av'} ini">${esc(ini(m))}</span>`;
+async function myPhoto(){if(!API||!me||!me.m)return;try{me.h=await RollKit.handle(ROLL.salt,me.m.mobile,me.m.dob);const j=await fetch(API+'?action=photo&h='+me.h).then(r=>r.json());if(j.ok&&j.img){me.photo=j.img;if(tab==='home')app()}}catch(e){}}
+async function rollPhotos(){if(!API||!PR)return;try{const hs={};for(const m of PR.members)if(m.mobile&&m.dob)hs[await RollKit.handle(ROLL.salt,m.mobile,m.dob)]=m.mobile+'|'+m.dob;const j=await apiPost({action:'photos',key:me.pass,hs:Object.keys(hs)});if(j.ok){PH={};for(const h in j.photos)PH[hs[h]]=j.photos[h];if(tab==='roll'){const y=window.scrollY;app();window.scrollTo(0,y)}}}catch(e){}}
+const phOf=m=>PH[m.mobile+'|'+m.dob]||'';
+function shrink(file){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),S=320;c.width=c.height=S;const s=Math.min(im.width,im.height),x=c.getContext('2d');x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,S,S);let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>46000&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q)}URL.revokeObjectURL(im.src);ok(d)};im.onerror=no;im.src=URL.createObjectURL(file)})}
+function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()=>f.click();
+ f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
+
 function bindReal(){
  document.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>{rsel=+b.dataset.i;$('#body').innerHTML=rollTab();$('#body').scrollTop=0;bindReal()});
  const bk=$('#back');if(bk)bk.onclick=()=>{rsel=null;$('#body').innerHTML=rollTab();bindReal()};
@@ -556,13 +571,13 @@ function bindReal(){
 
 function app(){
  const t=tabsFor(me.role);
- $('#screen').innerHTML=`<header class="top"><div><small>Gow One</small><h2>${esc(me.name)}</h2></div><button class="out" id="out">Close door</button></header><div class="kente"></div>
+ $('#screen').innerHTML=`<header class="top">${me.real&&me.m?avatar(me.m,me.photo,'av'):''}<div style="flex:1"><small>Gow One</small><h2>${esc(me.name)}</h2></div><button class="out" id="out">Close door</button></header><div class="kente"></div>
  <div class="body" id="body"></div>
  <nav class="tabs">${t.map(([k,l])=>`<button data-t="${k}" aria-current="${k===tab}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ic[k]}</svg>${l}</button>`).join('')}</nav>`;
  $('#out').onclick=()=>{me=null;PR=null;rsel=null;door()};
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;app()});
  $('#body').innerHTML=({home:()=>svCard()+devCard()+installCard()+(me.m?homeReal():home()),give:me.real?giveReal:give,walk,worship,cls,csf,desk:me.real?deskReal:desk,roll:rollTab,cal:calTab,dev:devTab})[tab]();
- bind();bindReal();bindSvc();bindEnv();bindUpd();bindDev();bindPost();
+ bind();bindReal();bindSvc();bindEnv();bindUpd();bindDev();bindPost();bindPhoto();
  if(!warned){warned=true;const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><h3 style="color:var(--wine2);margin-bottom:8px">For members only</h3><p>What you read here belongs to Gow Memorial. Please read it in the app and keep it among the members.</p><button class="btn" id="ok">I understand</button></div>`;$('#phone').append(m);$('#ok').onclick=()=>m.remove()}
 }
 function home(){return `
