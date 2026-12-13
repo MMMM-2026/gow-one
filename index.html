@@ -137,6 +137,15 @@ a.ghost{display:inline-block;text-decoration:none}
 .circ{display:grid;gap:3px;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;color:var(--ink);min-height:44px}.circ span{color:var(--soft);font-size:15px}
 .circ[aria-pressed=true]{border:2px solid var(--wine2);background:light-dark(#fbf3ec,#2a1a20)}.circ em{font-style:normal;font-weight:700;color:var(--wine2);font-size:14px}
 textarea.field{resize:vertical;font:16px Figtree,sans-serif}.svh{border:2px solid var(--gold)}
+.dvc{display:grid;gap:4px;width:100%;text-align:left;border:0;border-radius:18px;padding:16px 18px;margin-bottom:14px;color:#fff;background:linear-gradient(150deg,var(--d1),var(--d2));box-shadow:0 10px 24px -14px #0008}.dvc b{font:400 21px/1.25 Marcellus,serif}.dvc span:last-child{font-size:14px;color:#f3dcc9}
+.dev{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:14px}
+.dvh{padding:20px;color:#fff;background:linear-gradient(150deg,var(--d1),var(--d2))}.dvh h3{font:400 32px Marcellus,serif;margin:4px 0;color:#fff}.dvh p{margin:0;color:#f3dcc9}
+.dvs,.dvb,.dvd{padding:18px 20px;border-top:1px solid var(--line)}.dev .ek{display:block;margin-bottom:6px}
+.dvs b{font:400 22px Marcellus,serif;color:var(--wine2)}.dvs blockquote{margin:8px 0 8px;font:italic 18px/1.55 Georgia,serif}.lnk2{color:var(--wine2);font-weight:600;font-size:15px}
+.dvb p{margin:0 0 10px;font-size:17px;line-height:1.6}.dvb.pray{background:light-dark(#f8f1e4,#2f2026)}
+.dvd{text-align:center;background:linear-gradient(150deg,var(--d1),var(--d2));color:#fff}.dvd .ek{color:#f6c38a}.dvd b{display:block;font:400 26px/1.3 Marcellus,serif;margin:6px 0}.dvsay{font-size:13px;color:#f3dcc9}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 20px}.dva>:first-child{grid-column:1/-1}
+.dev.big .dvb p{font-size:21px}.dev.big .dvs blockquote{font-size:22px}.dev.big .dvd b{font-size:30px}
 .ul{display:grid;gap:4px}.ul span{font-size:14px;color:var(--soft)}
 .prev{background:light-dark(#fbf3e0,#2e2410);border-color:var(--gold);font-size:15px}.prev b{display:inline-block;margin-right:6px;background:var(--gold);color:#2a1a0e;border-radius:999px;padding:1px 10px;font-size:13px}
 .envl{position:relative;background:#fbf6ea;color:#2a1a10;border-radius:16px;padding:18px 16px;margin-bottom:14px;border:2px solid #22346b;box-shadow:0 10px 24px -14px #0008}
@@ -216,8 +225,8 @@ let pal='Table green';
 function setPal(n){if(!pals[n])n='Table green';pal=n;const r=document.documentElement.style,[a,b,c,d]=pals[n];r.setProperty('--wine',a);r.setProperty('--wine2',b);r.setProperty('--d1',c);r.setProperty('--d2',d);const p=document.getElementById('pal');if(p)p.innerHTML='<span>Choose your colours:</span>'+Object.keys(pals).map(k=>`<button data-p="${k}" aria-pressed="${k===pal}" aria-label="${k}" title="${k}" style="background:${pals[k][2]}"></button>`).join('');document.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>setPal(x.dataset.p))}
 let me=null,tab='home',counted=[],confirmed=false,warned=false;
 
-const ic={cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',roll:'<path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/>',home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',give:'<path d="M4 7h16v12H4zM4 11h16M12 7v12"/>',walk:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',worship:'<path d="M12 3v18M7 8h10"/>',cls:'<path d="M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-4 3-6 6-6s6 2 6 6M14 14c3 0 8 1 8 6"/>',csf:'<path d="M4 6h16v4H4zM6 10v10h12V10M10 14h4"/>',desk:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
-const tabsFor=r=>{if(me&&me.real&&r==='pastor')return [['roll','Roll'],['worship','Worship'],['cal','Calendar'],['desk','Desk']];if(me&&me.real)return [['home','Home'],['worship','Worship'],['cal','Calendar'],['give','My Giving']];const t=[['home','Home'],['give','My Giving'],['walk','My Walk'],['worship','Worship']];
+const ic={dev:'<path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',roll:'<path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/>',home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',give:'<path d="M4 7h16v12H4zM4 11h16M12 7v12"/>',walk:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',worship:'<path d="M12 3v18M7 8h10"/>',cls:'<path d="M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-4 3-6 6-6s6 2 6 6M14 14c3 0 8 1 8 6"/>',csf:'<path d="M4 6h16v4H4zM6 10v10h12V10M10 14h4"/>',desk:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const tabsFor=r=>{if(me&&me.real&&r==='pastor')return [['roll','Roll'],['dev','Devotion'],['worship','Worship'],['cal','Calendar'],['desk','Desk']];if(me&&me.real)return [['home','Home'],['dev','Devotion'],['worship','Worship'],['cal','Calendar'],['give','My Giving']];const t=[['home','Home'],['give','My Giving'],['walk','My Walk'],['worship','Worship']];
  if(r==='leader'||r==='pastor')t.push(['cls','My Class']);if(r==='csf'||r==='pastor')t.push(['csf','CSF']);if(r==='pastor')t.push(['desk','Desk']);return t};
 
 function door(){
@@ -226,8 +235,8 @@ function door(){
  <img class="emb photo" src="${PHOTO}" width="200" height="200" alt="F.M. Gow Memorial AME Church, Daveyton">
  <h1>F.M. Gow Memorial</h1><div class="sub">African Methodist Episcopal Church · Daveyton</div>
  <blockquote>We are about God and nothing less or more.</blockquote>
- <button class="big" id="in">Come in</button><p style="margin:16px 0 0"><button class="svy" id="svd" style="cursor:pointer">Today: Casual Wear Sunday · Outdoor Worship</button></p><p style="margin:18px 0 0">${svy('Not on the roll yet? Complete the membership survey')}</p></div></section><div class="pal" id="pal"></div><div class="demo" style="background:var(--d2);color:#e9cf7a">Prepared for Rev. Tebogo Thobane<span id="ri"></span></div>`;
- $('#in').onclick=signin;$('#svd').onclick=svScreen;setPal(pal);getRoll().then(r=>{const e=$('#ri');if(e)e.textContent=' · roll updated '+fmt(r.updated)}).catch(()=>{});
+ <button class="big" id="in">Come in</button>${svNow().when!=='after'?'<p style="margin:16px 0 0"><button class="svy" id="svd" style="cursor:pointer">Today: Casual Wear Sunday · Outdoor Worship</button></p>':''}<p style="margin:18px 0 0">${svy('Not on the roll yet? Complete the membership survey')}</p></div></section><div class="pal" id="pal"></div><div class="demo" style="background:var(--d2);color:#e9cf7a">Prepared for Rev. Tebogo Thobane<span id="ri"></span></div>`;
+ $('#in').onclick=signin;if($('#svd'))$('#svd').onclick=svScreen;setPal(pal);getRoll().then(r=>{const e=$('#ri');if(e)e.textContent=' · roll updated '+fmt(r.updated)}).catch(()=>{});
 }
 /* ---- The real roll: from the membership survey ---- */
 const LEAD={"Basothong 1": "Sis. Motshwene", "Basothong 2": "Sis. Ranyawa", "Basothong 3 & Vergenoeg": "Bro. Moema", "Extension 2 & 6": "Sis. Nxumalo", "Extension 3": "Sis. Moema", "Etwatwa": "Sis. Tobias", "Eastvale and Springs": "Bro. Marota", "Swazi": "Sis. Mokone", "Crystal Park": "Sis. Mabena", "Cloverdene": "Sis. Ntaka", "EmaXhoseni": "Sis. Mayekiso", "Benoni": "Sis. More"};
@@ -486,6 +495,35 @@ function bindUpd(){const u=$('#upd');if(u)u.onclick=()=>{$('#body').innerHTML=up
   window.open('https://wa.me/27731567117?text='+encodeURIComponent(msg),'_blank');
   $('#body').innerHTML=`<div class="card"><h3>Sent to Moruti</h3><p style="margin:0">Thank you. Your changes go on the roll at the next update, and you will see them here.</p></div><button class="ghost" id="uback" style="width:100%">Back to Home</button>`;bindUpd()}}
 
+/* ---- Daily devotion from Moruti ---- */
+let DEV=null,devI=0,devBig=false;
+async function getDev(){if(DEV)return DEV;try{const r=await fetch('devotions.json?t='+Date.now(),{cache:'no-store'});DEV=(await r.json()).sort((a,b)=>b.d.localeCompare(a.d))}catch(e){DEV=[]}return DEV}
+getDev().then(()=>{if(me&&(tab==='home'||tab==='dev'))app()});
+const paras=t=>esc(t).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+const dvl={get:k=>{try{return localStorage.getItem('gow-dev-'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('gow-dev-'+k,v)}catch(e){}}};
+const devOpen=x=>{const t=new Date(),[y,m,d]=x.d.split('-').map(Number);return t>=new Date(y,m-1,d,5,0)};
+const devList=()=>(DEV||[]).filter(devOpen);
+function devToday(){return devList()[0]||null}
+function devCard(){const v=devToday();if(!v)return '';return `<button class="dvc" data-go="dev"><span class="hx">${v.d===todayISO()?'Today':esc(fmt(v.d))} · Daily devotion</span><b>${esc(v.decl)}</b><span>${esc(v.ref)} · from Moruti</span></button>`}
+function devShare(v){return `*Daily Devotion · ${fmt(v.d)}*\n\n*Scripture: ${v.ref}*\n${v.scripture}\n\n*Word of Encouragement*\n${v.word}\n\n*Let Us Pray*\n${v.prayer}\n\n*Declaration for Today*\n${v.decl}\n\nRev. T.R. Thobane\nF.M. Gow Memorial AME Church\nRead it in Gow One: ${CH.url}`}
+function devTab(){if(!DEV)return '<div class="card"><p class="lbl">Opening the devotion…</p></div>';const L=devList();if(!L.length){const nx=DEV[DEV.length-1];return `<div class="dvc" style="cursor:default"><span class="hx">Daily devotion</span><b>${nx?'Moruti\'s devotion opens '+(daysTo(nx.d)===0?'today':daysTo(nx.d)===1?'tomorrow':esc(fmt(nx.d)))+' at 05:00.':'No devotion yet.'}</b><span>Come back in the morning.</span></div>`}
+ const v=L[devI]||L[0],said=dvl.get('amen-'+v.d),days=L.filter(x=>dvl.get('amen-'+x.d)).length;return `
+ <div class="dev ${devBig?'big':''}"><div class="dvh"><div class="hx">${v.d===todayISO()?'Today':''} ${esc(fmt(v.d))}</div><h3>Daily Devotion</h3><p>Rev. T.R. Thobane</p></div>
+ <div class="dvs"><span class="ek">Scripture</span><b>${esc(v.ref)}</b><blockquote>${esc(v.scripture)}</blockquote><a class="lnk2" target="_blank" rel="noopener" href="https://www.bible.com/search/bible?q=${encodeURIComponent(v.ref)}">Read the whole chapter</a></div>
+ <div class="dvb"><span class="ek">Word of Encouragement</span>${paras(v.word)}</div>
+ <div class="dvb pray"><span class="ek">Let Us Pray</span>${paras(v.prayer)}</div>
+ <div class="dvd"><span class="ek">Declaration for Today</span><b>${esc(v.decl)}</b><span class="dvsay">Say it out loud.</span></div>
+ <div class="dva"><button class="${said?'btn':'big'}" id="amen">${said?'Amen. You prayed today':'Amen'}</button><button class="ghost" id="dsay">Read it to me</button><button class="ghost" id="dshare">Share on WhatsApp</button><button class="ghost" id="dbig">${devBig?'Smaller text':'Bigger text'}</button></div>
+ ${days?`<p class="lbl" style="text-align:center">You have said Amen on ${days} devotion${days>1?'s':''}.</p>`:''}</div>
+ ${L.length>1?`<div class="card"><h3>Earlier devotions</h3>${L.map((x,i)=>i===devI?'':`<button class="mrow" data-dev="${i}"><b>${esc(x.decl)}</b><span class="lbl">${esc(fmt(x.d))} · ${esc(x.ref)}</span></button>`).join('')}</div>`:''}`}
+function bindDev(){document.querySelectorAll('[data-go="dev"]').forEach(b=>b.onclick=()=>{tab='dev';devI=0;app()});
+ document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>{devI=+b.dataset.dev;$('#body').innerHTML=devTab();window.scrollTo(0,0);bindDev()});
+ const v=devList()[devI];if(!v||!$('#amen'))return;
+ $('#amen').onclick=()=>{dvl.set('amen-'+v.d,'1');$('#body').innerHTML=devTab();bindDev()};
+ $('#dbig').onclick=()=>{devBig=!devBig;$('#body').innerHTML=devTab();bindDev()};
+ $('#dshare').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(devShare(v)),'_blank');
+ $('#dsay').onclick=()=>{try{const sy=speechSynthesis;if(sy.speaking){sy.cancel();$('#dsay').textContent='Read it to me';return}const u=new SpeechSynthesisUtterance([v.ref,v.scripture,v.word,'Let us pray.',v.prayer,'Declaration for today.',v.decl].join('. ').replace(/[❤️🙏]/g,''));u.lang='en-ZA';u.rate=.92;u.onend=()=>{const b=$('#dsay');if(b)b.textContent='Read it to me'};sy.speak(u);$('#dsay').textContent='Stop reading'}catch(e){}}}
+
 function bindReal(){
  document.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>{rsel=+b.dataset.i;$('#body').innerHTML=rollTab();$('#body').scrollTop=0;bindReal()});
  const bk=$('#back');if(bk)bk.onclick=()=>{rsel=null;$('#body').innerHTML=rollTab();bindReal()};
@@ -505,8 +543,8 @@ function app(){
  <nav class="tabs">${t.map(([k,l])=>`<button data-t="${k}" aria-current="${k===tab}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ic[k]}</svg>${l}</button>`).join('')}</nav>`;
  $('#out').onclick=()=>{me=null;PR=null;rsel=null;door()};
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;app()});
- $('#body').innerHTML=({home:()=>svCard()+installCard()+(me.m?homeReal():home()),give:me.real?giveReal:give,walk,worship,cls,csf,desk:me.real?deskReal:desk,roll:rollTab,cal:calTab})[tab]();
- bind();bindReal();bindSvc();bindEnv();bindUpd();
+ $('#body').innerHTML=({home:()=>svCard()+devCard()+installCard()+(me.m?homeReal():home()),give:me.real?giveReal:give,walk,worship,cls,csf,desk:me.real?deskReal:desk,roll:rollTab,cal:calTab,dev:devTab})[tab]();
+ bind();bindReal();bindSvc();bindEnv();bindUpd();bindDev();
  if(!warned){warned=true;const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><h3 style="color:var(--wine2);margin-bottom:8px">For members only</h3><p>What you read here belongs to Gow Memorial. Please read it in the app and keep it among the members.</p><button class="btn" id="ok">I understand</button></div>`;$('#phone').append(m);$('#ok').onclick=()=>m.remove()}
 }
 function home(){return `
