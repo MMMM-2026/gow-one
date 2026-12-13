@@ -527,7 +527,7 @@ function bindDev(){document.querySelectorAll('[data-go="dev"]').forEach(b=>b.onc
  $('#dsay').onclick=()=>{try{const sy=speechSynthesis;if(sy.speaking){sy.cancel();$('#dsay').textContent='Read it to me';return}const u=new SpeechSynthesisUtterance([v.ref,v.scripture,v.word,'Let us pray.',v.prayer,'Declaration for today.',v.decl].join('. ').replace(/[❤️🙏]/g,''));u.lang='en-ZA';u.rate=.92;u.onend=()=>{const b=$('#dsay');if(b)b.textContent='Read it to me'};sy.speak(u);$('#dsay').textContent='Stop reading'}catch(e){}}}
 
 /* ---- Moruti posts her own devotions ---- */
-const API='';
+const API='https://script.google.com/macros/s/AKfycbz47QLkqRQvZBFE_m788r1noZtgmnfKrZBsrZ70mr813cAR3R1iJjqiftyboYP7w_PEHw/exec';
 async function apiDev(){if(!API)return [];try{const r=await fetch(API+'?action=devotions&t='+Date.now());const j=await r.json();return j.ok?j.devotions:[]}catch(e){return []}}
 async function apiPost(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
 function parseDev(t){t=t.replace(/\r/g,'');const H=[['scripture',/^\s*\*?scripture\*?\s*:?\s*/i],['word',/^\s*\*?word of encouragement\*?\s*:?\s*/i],['prayer',/^\s*\*?let us pray\*?\s*:?\s*/i],['decl',/^\s*\*?declaration( for today)?\*?\s*:?\s*/i]];
