@@ -137,6 +137,7 @@ a.ghost{display:inline-block;text-decoration:none}
 .circ{display:grid;gap:3px;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;color:var(--ink);min-height:44px}.circ span{color:var(--soft);font-size:15px}
 .circ[aria-pressed=true]{border:2px solid var(--wine2);background:light-dark(#fbf3ec,#2a1a20)}.circ em{font-style:normal;font-weight:700;color:var(--wine2);font-size:14px}
 textarea.field{resize:vertical;font:16px Figtree,sans-serif}.svh{border:2px solid var(--gold)}
+.pv{margin-top:10px;padding:12px;border-radius:12px;background:light-dark(#f8f1e4,#2f2026)}.pv p{margin:4px 0}
 .dvc{display:grid;gap:4px;width:100%;text-align:left;border:0;border-radius:18px;padding:16px 18px;margin-bottom:14px;color:#fff;background:linear-gradient(150deg,var(--d1),var(--d2));box-shadow:0 10px 24px -14px #0008}.dvc b{font:400 21px/1.25 Marcellus,serif}.dvc span:last-child{font-size:14px;color:#f3dcc9}
 .dev{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:14px}
 .dvh{padding:20px;color:#fff;background:linear-gradient(150deg,var(--d1),var(--d2))}.dvh h3{font:400 32px Marcellus,serif;margin:4px 0;color:#fff}.dvh p{margin:0;color:#f3dcc9}
@@ -328,6 +329,7 @@ function deskReal(){const mem=PR.members.filter(m=>!m.pastor);const msg=`*Annual
  <div class="grid2"><div class="stat"><span class="lbl">On the roll</span><b>${mem.length}</b></div><div class="stat"><span class="lbl">Roll updated</span><b style="font-size:18px">${fmt(PR.updated)}</b></div></div>
  <div class="card" style="margin-top:14px"><h3>Invite those not yet on the roll</h3><p class="lbl" style="margin:0 0 10px">Send the survey to your WhatsApp groups. Members who have completed it can sign in with their mobile number and date of birth.</p><a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Share on WhatsApp</a></div>
  <div class="card"><h3>Add new responses</h3><p class="lbl" style="margin:0 0 10px">In Microsoft Forms open Responses, choose Open in Excel and save the file. Choose it here. All responses are read again, so corrections come in too.</p><input type="file" id="xf" accept=".xlsx,.xls,.csv" class="field" aria-label="Survey responses file"><div id="xo"></div></div>
+ ${postCard()}
  <div class="card svh"><h3>Launch Gow One</h3><p class="lbl" style="margin:0 0 10px">Eight screens to show the church how to open, sign in and put Gow One on their phones, with the code to scan. Swipe or tap Next.</p><button class="btn" id="lgo">Start the launch</button></div>
  <div class="card"><h3>What more do you need?</h3><p class="lbl" style="margin:0 0 10px">Tell us which rooms would lighten the work for you and your leaders.</p><a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/27766860138?text=${encodeURIComponent('For '+CH.app+' we would also like: ')}">Send on WhatsApp</a><p class="lbl" style="margin:8px 0 0">076 686 0138</p></div>
  <p class="demo">Giving, attendance and the Finance Committee room are in the Sample rooms until your figures go in.</p>`}
@@ -497,7 +499,7 @@ function bindUpd(){const u=$('#upd');if(u)u.onclick=()=>{$('#body').innerHTML=up
 
 /* ---- Daily devotion from Moruti ---- */
 let DEV=null,devI=0,devBig=false;
-async function getDev(){if(DEV)return DEV;try{const r=await fetch('devotions.json?t='+Date.now(),{cache:'no-store'});DEV=(await r.json()).sort((a,b)=>b.d.localeCompare(a.d))}catch(e){DEV=[]}return DEV}
+async function getDev(){if(DEV)return DEV;let a=[];try{const r=await fetch('devotions.json?t='+Date.now(),{cache:'no-store'});a=await r.json()}catch(e){}const b=await apiDev(),m={};[...a,...b].forEach(x=>m[x.d]=x);DEV=Object.values(m).sort((x,y)=>y.d.localeCompare(x.d));return DEV}
 getDev().then(()=>{if(me&&(tab==='home'||tab==='dev'))app()});
 const paras=t=>esc(t).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
 const dvl={get:k=>{try{return localStorage.getItem('gow-dev-'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('gow-dev-'+k,v)}catch(e){}}};
@@ -524,6 +526,22 @@ function bindDev(){document.querySelectorAll('[data-go="dev"]').forEach(b=>b.onc
  $('#dshare').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(devShare(v)),'_blank');
  $('#dsay').onclick=()=>{try{const sy=speechSynthesis;if(sy.speaking){sy.cancel();$('#dsay').textContent='Read it to me';return}const u=new SpeechSynthesisUtterance([v.ref,v.scripture,v.word,'Let us pray.',v.prayer,'Declaration for today.',v.decl].join('. ').replace(/[❤️🙏]/g,''));u.lang='en-ZA';u.rate=.92;u.onend=()=>{const b=$('#dsay');if(b)b.textContent='Read it to me'};sy.speak(u);$('#dsay').textContent='Stop reading'}catch(e){}}}
 
+/* ---- Moruti posts her own devotions ---- */
+const API='';
+async function apiDev(){if(!API)return [];try{const r=await fetch(API+'?action=devotions&t='+Date.now());const j=await r.json();return j.ok?j.devotions:[]}catch(e){return []}}
+async function apiPost(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
+function parseDev(t){t=t.replace(/\r/g,'');const H=[['scripture',/^\s*\*?scripture\*?\s*:?\s*/i],['word',/^\s*\*?word of encouragement\*?\s*:?\s*/i],['prayer',/^\s*\*?let us pray\*?\s*:?\s*/i],['decl',/^\s*\*?declaration( for today)?\*?\s*:?\s*/i]];
+ const o={scripture:'',word:'',prayer:'',decl:''};let cur=null;for(const line of t.split('\n')){const h=H.find(([,re])=>re.test(line));if(h){cur=h[0];const rest=line.replace(h[1],'').trim();if(rest)o[cur]+=rest+'\n';continue}if(cur)o[cur]+=line+'\n'}
+ for(const k in o)o[k]=o[k].replace(/\s*[—–]\s*/g,', ').replace(/\n{3,}/g,'\n\n').trim();
+ const sl=o.scripture.split('\n'),ref=sl[0].replace(/[*"“”]/g,'').trim(),sc=sl.slice(1).join('\n').trim();
+ return{ref,scripture:sc,word:o.word,prayer:o.prayer,decl:o.decl.replace(/^\*|\*$/g,'')}}
+function postCard(){const tm=new Date();tm.setDate(tm.getDate()+1);const d=new Date(tm.getTime()-tm.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ return `<div class="card svh"><h3>Post a devotion</h3>${API?'':'<p class="lbl" style="color:var(--warn);margin:0 0 8px">Waiting for the connection to be switched on.</p>'}<p class="lbl" style="margin:0 0 10px">Paste your WhatsApp devotion just as you wrote it, with Scripture:, Word of Encouragement:, Let Us Pray: and Declaration for Today:. Choose the day. It opens for everyone at 05:00 that morning.</p>
+ <label class="ul"><span>Day</span><input class="field" type="date" id="pdd" value="${d}"></label><textarea class="field" id="ptx" rows="8" style="margin-top:8px" placeholder="Scripture: …"></textarea><div id="pvw"></div><button class="btn" id="pchk" style="margin-top:8px">Preview</button></div>`}
+function bindPost(){const c=$('#pchk');if(!c)return;c.onclick=()=>{const v=parseDev($('#ptx').value),ok=v.ref&&v.decl&&v.word;
+ $('#pvw').innerHTML=`<div class="pv">${ok?'':'<p style="color:var(--warn)">I could not find all four parts. Check the headings.</p>'}<p><b>${esc(v.ref||'No scripture reference')}</b></p><p class="lbl">${esc(v.scripture).slice(0,140)}…</p><p class="lbl">Word: ${esc(v.word).slice(0,90)}…</p><p class="lbl">Prayer: ${esc(v.prayer).slice(0,90)}…</p><p><b>Declaration:</b> ${esc(v.decl)}</p>${ok?`<button class="big" id="ppost" style="width:100%" ${API?'':'disabled'}>Post for ${esc(fmt($('#pdd').value))}</button>`:''}</div>`;
+ const pp=$('#ppost');if(pp)pp.onclick=async()=>{pp.disabled=true;pp.textContent='Posting…';try{const j=await apiPost({action:'postDevotion',key:me.pass,devotion:{d:$('#pdd').value,...v}});if(j.ok){$('#pvw').innerHTML=`<p class="tag" style="margin-top:8px">Posted. It opens on ${esc(fmt($('#pdd').value))} at 05:00.</p>`;$('#ptx').value='';DEV=null}else{pp.disabled=false;pp.textContent='Try again';$('#pvw').insertAdjacentHTML('afterbegin',`<p style="color:var(--warn)">${esc(j.error||'Not posted')}</p>`)}}catch(e){pp.disabled=false;pp.textContent='Try again'}}}}
+
 function bindReal(){
  document.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>{rsel=+b.dataset.i;$('#body').innerHTML=rollTab();$('#body').scrollTop=0;bindReal()});
  const bk=$('#back');if(bk)bk.onclick=()=>{rsel=null;$('#body').innerHTML=rollTab();bindReal()};
@@ -544,7 +562,7 @@ function app(){
  $('#out').onclick=()=>{me=null;PR=null;rsel=null;door()};
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;app()});
  $('#body').innerHTML=({home:()=>svCard()+devCard()+installCard()+(me.m?homeReal():home()),give:me.real?giveReal:give,walk,worship,cls,csf,desk:me.real?deskReal:desk,roll:rollTab,cal:calTab,dev:devTab})[tab]();
- bind();bindReal();bindSvc();bindEnv();bindUpd();bindDev();
+ bind();bindReal();bindSvc();bindEnv();bindUpd();bindDev();bindPost();
  if(!warned){warned=true;const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><h3 style="color:var(--wine2);margin-bottom:8px">For members only</h3><p>What you read here belongs to Gow Memorial. Please read it in the app and keep it among the members.</p><button class="btn" id="ok">I understand</button></div>`;$('#phone').append(m);$('#ok').onclick=()=>m.remove()}
 }
 function home(){return `
