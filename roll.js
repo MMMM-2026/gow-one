@@ -104,7 +104,7 @@
   async function handle(saltB64, ph, dob) { const d = await C.subtle.digest('SHA-256', enc.encode(saltB64 + '|' + ph + '|' + dob)); return b64(d).replace(/[^A-Za-z0-9]/g, '').slice(0, 24); }
 
   async function build(members, pass, info) {
-    const salt = C.getRandomValues(new Uint8Array(16)), saltB64 = b64(salt);
+    const saltB64 = (info && info.salt) || b64(C.getRandomValues(new Uint8Array(16))), salt = unb64(saltB64);
     const updated = (info && info.updated) || new Date().toISOString().slice(0, 10);
     const pk = await keyFrom(normPass(pass), salt, ITER_PASTOR);
     const roll = { v: 1, church: info && info.church, updated, salt: saltB64, count: members.filter(m => !m.pastor).length, m: {} };
