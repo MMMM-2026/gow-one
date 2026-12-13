@@ -344,7 +344,7 @@ async function addResponses(file){const o=$('#xo');o.innerHTML='<p class="lbl">R
  try{await loadXLSX();const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:null});
   if(!rows.length||!rows[0].some(h=>/First names/i.test(String(h||''))))throw new Error('This file does not look like the membership survey responses.');
   const mem=RollKit.parse(rows,{today:todayISO()});o.innerHTML=`<p class="lbl">Locking the roll for ${mem.length} members. This can take a minute…</p>`;
-  const nr=await RollKit.build(mem,me.pass,{church:CH.church}),old=new Set(PR.members.map(m=>m.mobile+'|'+m.dob)),added=mem.filter(m=>!old.has(m.mobile+'|'+m.dob)),chk=mem.filter(m=>m.flags.length).length;
+  const nr=await RollKit.build(mem,me.pass,{church:CH.church,salt:ROLL.salt}),old=new Set(PR.members.map(m=>m.mobile+'|'+m.dob)),added=mem.filter(m=>!old.has(m.mobile+'|'+m.dob)),chk=mem.filter(m=>m.flags.length).length;
   const url=URL.createObjectURL(new Blob([JSON.stringify(nr)],{type:'application/json'}));
   o.innerHTML=`<div class="row"><span>On the new roll</span><b>${mem.filter(m=>!m.pastor).length}</b></div><div class="row"><span>New since ${fmt(PR.updated)}</span><b>${added.length}</b></div>${added.length?`<p class="lbl">${added.map(m=>esc(m.name)).join(', ')}</p>`:''}<div class="row"><span>To check</span><b>${chk}</b></div>
   <a class="btn" style="display:inline-block;text-decoration:none;margin-top:10px" href="${url}" download="roll.json">Download roll.json</a>
@@ -560,7 +560,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612130428';
+const BUILD='202612130801';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
