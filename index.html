@@ -505,48 +505,58 @@ function bindUpd(){const u=$('#upd');if(u)u.onclick=()=>{$('#body').innerHTML=up
 
 /* ---- Daily devotion from Moruti ---- */
 let DEV=null,devI=0,devBig=false;
-async function getDev(){if(DEV)return DEV;let a=[];try{const r=await fetch('devotions.json?t='+Date.now(),{cache:'no-store'});a=await r.json()}catch(e){}const b=await apiDev(),m={};[...a,...b].forEach(x=>m[x.d]=x);DEV=Object.values(m).sort((x,y)=>y.d.localeCompare(x.d));return DEV}
+async function getDev(){if(DEV)return DEV;let a=[];try{const r=await fetch('devotions.json?t='+Date.now(),{cache:'no-store'});a=await r.json()}catch(e){}const b=await apiDev(),m={};[...a,...b].forEach(x=>m[x.d]={...x,decl:/^[·\s]*$/.test(x.decl||'')?'':String(x.decl).trim()});DEV=Object.values(m).sort((x,y)=>y.d.localeCompare(x.d));return DEV}
 getDev().then(()=>{if(me&&(tab==='home'||tab==='dev'))app()});
 const paras=t=>esc(t).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
 const dvl={get:k=>{try{return localStorage.getItem('gow-dev-'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('gow-dev-'+k,v)}catch(e){}}};
 const devOpen=x=>{const t=new Date(),[y,m,d]=x.d.split('-').map(Number);return t>=new Date(y,m-1,d,5,0)};
 const devList=()=>(DEV||[]).filter(devOpen);
 function devToday(){return devList()[0]||null}
-function devCard(){const v=devToday();if(!v)return '';return `<button class="dvc" data-go="dev"><span class="hx">${v.d===todayISO()?'Today':esc(fmt(v.d))} · Daily devotion</span><b>${esc(v.decl)}</b><span>${esc(v.ref)} · from Moruti</span></button>`}
-function devShare(v){return `*Daily Devotion · ${fmt(v.d)}*\n\n*Scripture: ${v.ref}*\n${v.scripture}\n\n*Word of Encouragement*\n${v.word}\n\n*Let Us Pray*\n${v.prayer}\n\n*Declaration for Today*\n${v.decl}\n\nRev. T.R. Thobane\nF.M. Gow Memorial AME Church\nRead it in Gow One: ${CH.url}`}
+function devCard(){const v=devToday();if(!v)return '';return `<button class="dvc" data-go="dev"><span class="hx">${v.d===todayISO()?'Today':esc(fmt(v.d))} · Daily devotion</span><b>${esc(devLead(v))}</b><span>${esc(v.ref)} · from Moruti</span></button>`}
+function devShare(v){return `*Daily Devotion · ${fmt(v.d)}*\n\n*Scripture: ${v.ref}*\n${v.scripture}\n\n*Word of Encouragement*\n${v.word}\n\n*Let Us Pray*\n${v.prayer}${v.decl?`\n\n*Declaration for Today*\n${v.decl}`:''}\n\nRev. T.R. Thobane\nF.M. Gow Memorial AME Church\nRead it in Gow One: ${CH.url}`}
 function devTab(){if(!DEV)return '<div class="card"><p class="lbl">Opening the devotion…</p></div>';const L=devList();if(!L.length){const nx=DEV[DEV.length-1];return `<div class="dvc" style="cursor:default"><span class="hx">Daily devotion</span><b>${nx?'Moruti\'s devotion opens '+(daysTo(nx.d)===0?'today':daysTo(nx.d)===1?'tomorrow':esc(fmt(nx.d)))+' at 05:00.':'No devotion yet.'}</b><span>Come back in the morning.</span></div>`}
  const v=L[devI]||L[0],said=dvl.get('amen-'+v.d),days=L.filter(x=>dvl.get('amen-'+x.d)).length;return `
  <div class="dev ${devBig?'big':''}"><div class="dvh"><div class="hx">${v.d===todayISO()?'Today':''} ${esc(fmt(v.d))}</div><h3>Daily Devotion</h3><p>Rev. T.R. Thobane</p></div>
  <div class="dvs"><span class="ek">Scripture</span><b>${esc(v.ref)}</b><blockquote>${esc(v.scripture)}</blockquote><a class="lnk2" target="_blank" rel="noopener" href="https://www.bible.com/search/bible?q=${encodeURIComponent(v.ref)}">Read the whole chapter</a></div>
  <div class="dvb"><span class="ek">Word of Encouragement</span>${paras(v.word)}</div>
  <div class="dvb pray"><span class="ek">Let Us Pray</span>${paras(v.prayer)}</div>
- <div class="dvd"><span class="ek">Declaration for Today</span><b>${esc(v.decl)}</b><span class="dvsay">Say it out loud.</span></div>
+ ${v.decl?`<div class="dvd"><span class="ek">Declaration for Today</span><b>${esc(v.decl)}</b><span class="dvsay">Say it out loud.</span></div>`:''}
  <div class="dva"><button class="${said?'btn':'big'}" id="amen">${said?'Amen. You prayed today':'Amen'}</button><button class="ghost" id="dsay">Read it to me</button><button class="ghost" id="dshare">Share on WhatsApp</button><button class="ghost" id="dbig">${devBig?'Smaller text':'Bigger text'}</button></div>
  ${days?`<p class="lbl" style="text-align:center">You have said Amen on ${days} devotion${days>1?'s':''}.</p>`:''}</div>
- ${L.length>1?`<div class="card"><h3>Earlier devotions</h3>${L.map((x,i)=>i===devI?'':`<button class="mrow" data-dev="${i}"><b>${esc(x.decl)}</b><span class="lbl">${esc(fmt(x.d))} · ${esc(x.ref)}</span></button>`).join('')}</div>`:''}`}
+ ${L.length>1?`<div class="card"><h3>Earlier devotions</h3>${L.map((x,i)=>i===devI?'':`<button class="mrow" data-dev="${i}"><b>${esc(devLead(x))}</b><span class="lbl">${esc(fmt(x.d))} · ${esc(x.ref)}</span></button>`).join('')}</div>`:''}`}
 function bindDev(){document.querySelectorAll('[data-go="dev"]').forEach(b=>b.onclick=()=>{tab='dev';devI=0;app()});
  document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>{devI=+b.dataset.dev;$('#body').innerHTML=devTab();window.scrollTo(0,0);bindDev()});
  const v=devList()[devI];if(!v||!$('#amen'))return;
  $('#amen').onclick=()=>{dvl.set('amen-'+v.d,'1');$('#body').innerHTML=devTab();bindDev()};
  $('#dbig').onclick=()=>{devBig=!devBig;$('#body').innerHTML=devTab();bindDev()};
  $('#dshare').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(devShare(v)),'_blank');
- $('#dsay').onclick=()=>{try{const sy=speechSynthesis;if(sy.speaking){sy.cancel();$('#dsay').textContent='Read it to me';return}const u=new SpeechSynthesisUtterance([v.ref,v.scripture,v.word,'Let us pray.',v.prayer,'Declaration for today.',v.decl].join('. ').replace(/[❤️🙏]/g,''));u.lang='en-ZA';u.rate=.92;u.onend=()=>{const b=$('#dsay');if(b)b.textContent='Read it to me'};sy.speak(u);$('#dsay').textContent='Stop reading'}catch(e){}}}
+ $('#dsay').onclick=()=>{try{const sy=speechSynthesis;if(sy.speaking){sy.cancel();$('#dsay').textContent='Read it to me';return}const u=new SpeechSynthesisUtterance([v.ref,v.scripture,v.word,'Let us pray.',v.prayer,...(v.decl?['Declaration for today.',v.decl]:[])].join('. ').replace(/[❤️🙏]/g,''));u.lang='en-ZA';u.rate=.92;u.onend=()=>{const b=$('#dsay');if(b)b.textContent='Read it to me'};sy.speak(u);$('#dsay').textContent='Stop reading'}catch(e){}}}
 
 /* ---- Moruti posts her own devotions ---- */
 const API='https://script.google.com/macros/s/AKfycbz47QLkqRQvZBFE_m788r1noZtgmnfKrZBsrZ70mr813cAR3R1iJjqiftyboYP7w_PEHw/exec';
 async function apiDev(){if(!API)return [];try{const r=await fetch(API+'?action=devotions&t='+Date.now());const j=await r.json();return j.ok?j.devotions:[]}catch(e){return []}}
 async function apiPost(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
-function parseDev(t){t=t.replace(/\r/g,'');const H=[['scripture',/^\s*\*?scripture\*?\s*:?\s*/i],['word',/^\s*\*?word of encouragement\*?\s*:?\s*/i],['prayer',/^\s*\*?let us pray\*?\s*:?\s*/i],['decl',/^\s*\*?declaration( for today)?\*?\s*:?\s*/i]];
+function tcRef(x){return x.replace(/[*"“”]/g,'').trim().toLowerCase().replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase())}
+function parseDev2(t){const L=t.replace(/\r/g,'').split('\n');let i=0;while(i<L.length&&!L[i].trim())i++;
+ const ref=tcRef((L[i]||'').replace(/^\[[^\]]*\]\s*[^:]*:\s*/,''));i++;const sc=[],wd=[],pr=[],dc=[];let cur=sc;
+ for(;i<L.length;i++){const l=L[i],ph=/^\s*\*?(prayer|let us pray)\*?\s*:?\s*/i,dh=/^\s*\*?declaration( for today)?\*?\s*:?\s*/i;
+  if(ph.test(l)&&l.replace(ph,'').length<l.length&&/^\s*\*?(prayer|let us pray)\*?\s*(:|$)/i.test(l)){cur=pr;const r=l.replace(ph,'').trim();if(r)pr.push(r);continue}
+  if(dh.test(l)&&/^\s*\*?declaration( for today)?\*?\s*(:|$)/i.test(l)){cur=dc;const r=l.replace(dh,'').trim();if(r)dc.push(r);continue}
+  if(cur===sc&&/^\s*good (morning|afternoon|evening|day)/i.test(l))cur=wd;cur.push(l)}
+ const f=a=>a.join('\n').replace(/\s*[—–]\s*/g,', ').replace(/\n{3,}/g,'\n\n').trim();
+ return{ref,scripture:f(sc),word:f(wd),prayer:f(pr),decl:f(dc).replace(/^\*|\*$/g,'')}}
+function devLead(v){if(v.decl)return v.decl;const ps=(v.word||'').split(/\n+/).map(x=>x.trim()).filter(x=>x&&!/^good (morning|afternoon|evening|day)/i.test(x));const f=(ps[0]||v.ref||'');const m=f.match(/^.*?[.!?](\s|$)/);return (m?m[0]:f).trim()}
+function parseDev(t){if(!/^\s*\*?(scripture|word of encouragement)\*?\s*:/im.test(t))return parseDev2(t);t=t.replace(/\r/g,'');const H=[['scripture',/^\s*\*?scripture\*?\s*:?\s*/i],['word',/^\s*\*?word of encouragement\*?\s*:?\s*/i],['prayer',/^\s*\*?let us pray\*?\s*:?\s*/i],['decl',/^\s*\*?declaration( for today)?\*?\s*:?\s*/i]];
  const o={scripture:'',word:'',prayer:'',decl:''};let cur=null;for(const line of t.split('\n')){const h=H.find(([,re])=>re.test(line));if(h){cur=h[0];const rest=line.replace(h[1],'').trim();if(rest)o[cur]+=rest+'\n';continue}if(cur)o[cur]+=line+'\n'}
  for(const k in o)o[k]=o[k].replace(/\s*[—–]\s*/g,', ').replace(/\n{3,}/g,'\n\n').trim();
  const sl=o.scripture.split('\n'),ref=sl[0].replace(/[*"“”]/g,'').trim(),sc=sl.slice(1).join('\n').trim();
  return{ref,scripture:sc,word:o.word,prayer:o.prayer,decl:o.decl.replace(/^\*|\*$/g,'')}}
 function postCard(){const tm=new Date();tm.setDate(tm.getDate()+1);const d=new Date(tm.getTime()-tm.getTimezoneOffset()*6e4).toISOString().slice(0,10);
- return `<div class="card svh"><h3>Post a devotion</h3>${API?'':'<p class="lbl" style="color:var(--warn);margin:0 0 8px">Waiting for the connection to be switched on.</p>'}<p class="lbl" style="margin:0 0 10px">Paste your WhatsApp devotion just as you wrote it, with Scripture:, Word of Encouragement:, Let Us Pray: and Declaration for Today:. Choose the day. It opens for everyone at 05:00 that morning.</p>
+ return `<div class="card svh"><h3>Post a devotion</h3>${API?'':'<p class="lbl" style="color:var(--warn);margin:0 0 8px">Waiting for the connection to be switched on.</p>'}<p class="lbl" style="margin:0 0 10px">Paste your WhatsApp devotion just as you wrote it, with the scripture reference on the first line and PRAYER: before the prayer. Choose the day. It opens for everyone at 05:00 that morning.</p>
  <label class="ul"><span>Day</span><input class="field" type="date" id="pdd" value="${d}"></label><textarea class="field" id="ptx" rows="8" style="margin-top:8px" placeholder="Scripture: …"></textarea><div id="pvw"></div><button class="btn" id="pchk" style="margin-top:8px">Preview</button></div>`}
-function bindPost(){const c=$('#pchk');if(!c)return;c.onclick=()=>{const v=parseDev($('#ptx').value),ok=v.ref&&v.decl&&v.word;
- $('#pvw').innerHTML=`<div class="pv">${ok?'':'<p style="color:var(--warn)">I could not find all four parts. Check the headings.</p>'}<p><b>${esc(v.ref||'No scripture reference')}</b></p><p class="lbl">${esc(v.scripture).slice(0,140)}…</p><p class="lbl">Word: ${esc(v.word).slice(0,90)}…</p><p class="lbl">Prayer: ${esc(v.prayer).slice(0,90)}…</p><p><b>Declaration:</b> ${esc(v.decl)}</p>${ok?`<button class="big" id="ppost" style="width:100%" ${API?'':'disabled'}>Post for ${esc(fmt($('#pdd').value))}</button>`:''}</div>`;
- const pp=$('#ppost');if(pp)pp.onclick=async()=>{pp.disabled=true;pp.textContent='Posting…';try{const j=await apiPost({action:'postDevotion',key:me.pass,devotion:{d:$('#pdd').value,...v}});if(j.ok){$('#pvw').innerHTML=`<p class="tag" style="margin-top:8px">Posted. It opens on ${esc(fmt($('#pdd').value))} at 05:00.</p>`;$('#ptx').value='';DEV=null}else{pp.disabled=false;pp.textContent='Try again';$('#pvw').insertAdjacentHTML('afterbegin',`<p style="color:var(--warn)">${esc(j.error||'Not posted')}</p>`)}}catch(e){pp.disabled=false;pp.textContent='Try again'}}}}
+function bindPost(){const c=$('#pchk');if(!c)return;c.onclick=()=>{const v=parseDev($('#ptx').value),ok=v.ref&&v.word;
+ $('#pvw').innerHTML=`<div class="pv">${ok?'':'<p style="color:var(--warn)">I could not find the scripture reference and the message. Check that the reference is on the first line.</p>'}<p><b>${esc(v.ref||'No scripture reference')}</b></p><p class="lbl">${esc(v.scripture).slice(0,140)}…</p><p class="lbl">Word: ${esc(v.word).slice(0,90)}…</p><p class="lbl">Prayer: ${esc(v.prayer).slice(0,90)}…</p>${v.decl?`<p><b>Declaration:</b> ${esc(v.decl)}</p>`:''}${ok?`<button class="big" id="ppost" style="width:100%" ${API?'':'disabled'}>Post for ${esc(fmt($('#pdd').value))}</button>`:''}</div>`;
+ const pp=$('#ppost');if(pp)pp.onclick=async()=>{pp.disabled=true;pp.textContent='Posting…';try{const j=await apiPost({action:'postDevotion',key:me.pass,devotion:{d:$('#pdd').value,...v,decl:v.decl||'·'}});if(j.ok){$('#pvw').innerHTML=`<p class="tag" style="margin-top:8px">Posted. It opens on ${esc(fmt($('#pdd').value))} at 05:00.</p>`;$('#ptx').value='';DEV=null}else{pp.disabled=false;pp.textContent='Try again';$('#pvw').insertAdjacentHTML('afterbegin',`<p style="color:var(--warn)">${esc(j.error||'Not posted')}</p>`)}}catch(e){pp.disabled=false;pp.textContent='Try again'}}}}
 
 /* ---- Profile photos ---- */
 let PH={};
@@ -560,7 +570,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612130801';
+const BUILD='202612142030';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
