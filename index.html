@@ -411,7 +411,8 @@ document.addEventListener('keydown',e=>{if(!$('.launch'))return;if(e.key==='Arro
 /* ---- Church calendar ---- */
 const CAL=[
  {d:'2026-12-13',t:'Casual Day',k:'env',n:'Casual Wear Sunday, Outdoor Worship Experience and Braai, Marivate Park, 09:00'},
- {d:'2026-12-19',t:'Steward Board meeting',k:'church',n:'Stewards of F.M. Gow Memorial'},
+ {d:'2026-12-19',t:'Steward and Trustee Board Induction Workshop',k:'church',n:'10:00 at the church, 10826 Letwaba Street, Daveyton. Host: BOCE Director Bro. R. Mabogoane'},
+ {d:'2026-12-20',t:'Family Offering',k:'env',n:'Holy Communion Sunday with Rev. T.R. Thobane. Bring your Family Offering envelope'},
  {d:'2027-01-10',t:'Covenant Offering',k:'env',n:'Bring your covenant envelope'},
  {d:'2027-01-16',t:'Church Conference',k:'church',n:'Appointments, nominations and elections for 2027'},
  {d:'2027-01-29',e:'2027-01-31',t:'Episcopal YPD Strategic Symposium',k:'epis',n:'Young People and Children\'s Division'},
@@ -570,7 +571,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612142030';
+const BUILD='202612142115';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
