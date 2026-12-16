@@ -472,9 +472,10 @@ const CAL=[
  {d:'2027-11-10',e:'2027-11-14',t:'Episcopal Planning Meeting',k:'epis',n:'Venue to be confirmed'},
  {d:'2027-11-27',t:'Episcopal CMLF Planning Meeting',k:'epis',n:'Charlotte Maxeke Ladies Fellowship'},
  {d:'2027-12-01',e:'2027-12-05',t:'Episcopal YPD LTI and Convention',k:'epis',n:'Young People and Children\'s Division'},
+ {d:'2027-09-04',t:"Everybody's Birthday",k:'env',n:"Everybody's Birthday envelope"},
  {d:'2027-12-05',t:'Annual Thanksgiving',k:'env',n:'Annual Thanksgiving envelope'}];
 CAL.sort((a,b)=>a.d.localeCompare(b.d));
-const LATER=[['Family Offering','On Holy Communion Sundays'],["Everybody's Birthday",'Date to come']];
+const LATER=[['Family Offering','On Holy Communion Sundays']];
 const KIND={env:'Envelope',church:'F.M. Gow',conf:'East Conference',epis:'19th Episcopal District',conn:'Connectional'};
 const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -606,7 +607,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612142155';
+const BUILD='202612162030';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
