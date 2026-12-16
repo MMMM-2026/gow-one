@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=6, user-scalable=yes">
+<meta name="theme-color" content="#1f6b45">
+<meta name="robots" content="noindex">
+<title>Board Induction Slides · Gow One</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--g:#1f6b45;--g2:#144a30;--gold:#c9a04a;--ink:#1d2a22;--soft:#5d6b62;--bg:#eef3ef;--paper:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(180deg,var(--g),var(--g2));color:#fff;padding:22px 18px 18px}
+header .k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 0;font-size:24px;line-height:1.2}
+header p{margin:6px 0 0;opacity:.9;font-size:15px}
+a.back{color:#fff;font-size:15px;text-decoration:underline}
+main{max-width:980px;margin:0 auto;padding:16px 12px 60px}
+.card{background:var(--paper);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{margin:0 0 6px;font-size:19px}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:var(--g);color:#fff;font-family:inherit;font-weight:600;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;margin-top:10px}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn.gold{background:#fff;color:#7a4e10;border:2px solid var(--gold)}
+input{width:100%;padding:14px;font-size:18px;border:1px solid #b9c7be;border-radius:10px;margin-top:6px}
+label{display:block;margin-top:12px;font-weight:600}
+.err{color:#a02020;margin-top:10px;font-weight:600}
+.tabs{display:flex;gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.tabs button{flex:1;padding:13px 8px;border-radius:12px;border:2px solid var(--g);background:#fff;color:var(--g);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2}
+.tabs button.on{background:var(--g);color:#fff}
+.tip{background:#fff8e6;border:1px solid #efd99a;border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 14px}
+.slide{margin:0 0 18px}
+.slide .n{font-size:14px;color:var(--soft);margin:0 2px 4px;display:flex;justify-content:space-between;gap:8px}
+.slide .n b{color:var(--ink)}
+.slide img{display:block;width:100%;height:auto;border-radius:8px;background:#ccc;aspect-ratio:16/9;cursor:zoom-in;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.row{display:flex;gap:8px}.row .btn{margin-top:0}
+.toc{columns:2;column-gap:16px;font-size:15px;margin:8px 0 0;padding-left:22px}
+.toc a{color:var(--g)}
+.card.app{border:2px solid var(--gold);background:#fffdf6}
+/* full-screen viewer */
+#v{position:fixed;inset:0;background:#000;z-index:50;display:none;touch-action:none;overflow:hidden}
+#v.on{display:block}
+#vi{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none}
+#vb{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:15px}
+#vb button{padding:11px 16px;border-radius:10px;border:0;background:rgba(255,255,255,.18);color:#fff;font-family:inherit;font-weight:600;font-size:16px;line-height:1}
+#vb .c{flex:1;text-align:center}
+#vx{position:absolute;top:10px;right:10px;padding:10px 16px;border-radius:10px;border:0;background:rgba(255,255,255,.2);color:#fff;font-family:inherit;font-weight:600;font-size:16px;line-height:1}
+#vh{position:absolute;top:12px;left:12px;color:#fff;opacity:.8;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+ <div class="k">F.M. Gow Memorial · Gow One</div>
+ <h1>Steward and Trustee Board Induction</h1>
+ <p>Saturday, 19 December 2026 · 10:00 · Presented by the F.M. Gow BOCE</p>
+ <p style="margin-top:10px"><a class="back" href="./">Back to Gow One</a></p>
+</header>
+<main id="app"></main>
+
+<div id="v" aria-modal="true" role="dialog">
+ <img id="vi" alt="">
+ <div id="vh">Pinch or double tap to zoom</div>
+ <button id="vx">Close</button>
+ <div id="vb"><button id="vp">Back</button><span class="c" id="vc"></span><button id="vn">Next</button></div>
+</div>
+
+<script>
+const DECKS={
+ steward:{name:'Steward Board',title:'Steward Board Training: Induction of Stewards',pdf:'slides/steward.pdf',n:35,
+  t:['Title','Definition of Terms','Purpose','Introduction','AME Organizational Structure','AME Organizational Structure (continued)','AME Organizational Structure (continued)','AME Unit Relational and Operational Network Model','Questions, Answers, Comments','Steward, the Chosen','Roles and Responsibilities','Advisory','Spiritual and Functionary','The Table of the Lord','The Table of the Pastor','The Table of the Poor','Administration','Financials','Financial Budget Cycle','Leadership and Governance','Steward Board Organizational Structure','Nomination and Roles: Questions, Answers, Comments','Conclusion','Amen','Church Treasurer','Budget and Forecasting Steward','Revenue Steward','Expenditure Steward','Church Secretary','Recording Secretary','Statistics and Membership','Coordinator Class Leaders','Outreach and Visitation Steward','Communications and Protocols Steward','Audit Steward']},
+ trustee:{name:'Board of Trustees',title:'Board of Trustees Training: Church Property Management',pdf:'slides/trustee.pdf',n:15,
+  t:['Title','Table of Contents','Definition of Terms and Expressions','Purpose of Training','Background','Organizational Structure, AME Connectional','Questions, Comments','Organizational Structure, F.M. Gow Church','Trustee Personality and Behavioural Expectations','Nomination and Election of Trustee','Local Board of Trustees','Roles and Responsibilities','Questions, Comments','Proposed Program of Action 2026 2027','Amen']}
+};
+const SURVEY='https://forms.cloud.microsoft/r/ZdNhz0PUGk';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const src=(d,i)=>`slides/${d}/${pad(i)}.jpg`;
+let deck=(location.hash.replace('#','') in DECKS)?location.hash.replace('#',''):'steward';
+
+function push(){return `<div class="card app"><h2>Bring Gow One with you</h2><p style="margin:0">These slides live in Gow One, our church app. Put it on your phone and you will always have them, together with the church calendar, Moruti's daily devotions and your own details.</p>
+ <a class="btn" href="./">Open Gow One and sign in</a><a class="btn gold" href="${SURVEY}" target="_blank" rel="noopener">Not on the roll yet? Complete the membership survey</a></div>`}
+function view(){
+ const D=DECKS[deck];
+ $('#app').innerHTML=`
+ <div class="tabs"><button data-d="steward" class="${deck==='steward'?'on':''}">Steward Board</button><button data-d="trustee" class="${deck==='trustee'?'on':''}">Trustees</button></div>
+ <div class="card"><h2>${esc(D.title)}</h2>
+  <div class="row" style="margin-top:10px"><button class="btn" id="pres">Full screen</button><a class="btn alt" href="${D.pdf}" target="_blank" rel="noopener" download>Save as PDF</a></div>
+  <details style="margin-top:12px"><summary style="font-weight:600;cursor:pointer">Go to a slide (${D.n} slides)</summary><ol class="toc">${D.t.map((t,i)=>`<li><a href="#s${i+1}" data-go="${i+1}">${esc(t)}</a></li>`).join('')}</ol></details>
+ </div>
+ <div class="tip"><b>To read small writing:</b> tap a slide to open it full screen, then pinch with two fingers or double tap to zoom. Turning your phone sideways also makes each slide bigger.</div>
+ ${D.t.map((t,i)=>`<div class="slide" id="s${i+1}"><div class="n"><b>${esc(t)}</b><span>${i+1} of ${D.n}</span></div><img src="${src(deck,i+1)}" alt="Slide ${i+1}: ${esc(t)}" loading="${i<2?'eager':'lazy'}" decoding="async" data-i="${i+1}"></div>`).join('')}
+ ${push()}`;
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{deck=b.dataset.d;history.replaceState(null,'','#'+deck);view();window.scrollTo(0,0)});
+ document.querySelectorAll('.slide img').forEach(im=>im.onclick=()=>openV(+im.dataset.i));
+ document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#s'+a.dataset.go).scrollIntoView({behavior:'smooth'})});
+ $('#pres').onclick=()=>openV(1);
+}
+
+/* full-screen viewer with pinch, double tap and swipe */
+let cur=1,sc=1,tx=0,ty=0,base=1,iw=1921,ih=1080;
+const V=$('#v'),VI=$('#vi');
+function fit(){const W=innerWidth,H=innerHeight;base=Math.min(W/iw,H/ih);sc=1;tx=(W-iw*base)/2;ty=(H-ih*base)/2;draw()}
+function draw(){VI.style.transform=`translate(${tx}px,${ty}px) scale(${base*sc})`}
+function clamp(){const W=innerWidth,H=innerHeight,w=iw*base*sc,h=ih*base*sc;
+ tx=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,tx));ty=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,ty))}
+function show(i){const D=DECKS[deck];cur=Math.max(1,Math.min(D.n,i));VI.src=src(deck,cur);$('#vc').textContent=`${cur} of ${D.n}`;
+ VI.onload=()=>{iw=VI.naturalWidth;ih=VI.naturalHeight;fit()};if(VI.complete&&VI.naturalWidth)VI.onload();
+ if(cur<D.n){const p=new Image();p.src=src(deck,cur+1)}}
+function openV(i){V.classList.add('on');document.body.style.overflow='hidden';show(i);
+ const el=document.documentElement;if(el.requestFullscreen&&matchMedia('(min-width:700px)').matches)el.requestFullscreen().catch(()=>{});
+ setTimeout(()=>{$('#vh').style.opacity=0},3500)}
+function closeV(){V.classList.remove('on');document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ const s=$('#s'+cur);if(s)s.scrollIntoView()}
+$('#vx').onclick=closeV;$('#vp').onclick=()=>show(cur-1);$('#vn').onclick=()=>show(cur+1);
+addEventListener('resize',()=>{if(V.classList.contains('on'))fit()});
+addEventListener('keydown',e=>{if(!V.classList.contains('on'))return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);else if(e.key==='Escape')closeV()});
+function zoomAt(f,x,y){const ns=Math.max(1,Math.min(6,sc*f)),k=ns/sc;tx=x-(x-tx)*k;ty=y-(y-ty)*k;sc=ns;clamp();draw()}
+let pts=new Map(),pd=0,sx=0,sy=0,moved=false,lastTap=0,startT=0;
+V.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON')return;V.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===1){sx=e.clientX;sy=e.clientY;moved=false;startT=Date.now()}
+ if(pts.size===2){const [a,b]=[...pts.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
+V.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd)zoomAt(d/pd,(a.x+b.x)/2,(a.y+b.y)/2);pd=d;moved=true}
+ else if(pts.size===1){if(Math.hypot(e.clientX-sx,e.clientY-sy)>8)moved=true;if(sc>1){tx+=dx;ty+=dy;clamp();draw()}}});
+function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2)pd=0;
+ if(pts.size===0){const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(sc===1&&moved&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)&&Date.now()-startT<800){show(cur+(dx<0?1:-1));return}
+  if(!moved){const now=Date.now();if(now-lastTap<320){sc>1?fit():zoomAt(2.5,e.clientX,e.clientY);lastTap=0}else lastTap=now}}}
+V.addEventListener('pointerup',up);V.addEventListener('pointercancel',up);
+V.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+
+view();
+</script>
+</body>
+</html>

@@ -74,10 +74,10 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
   <ul>
     <li><i class="dot">1</i><div><b>The front door</b><span>Your church emblem and name, members sign in with their mobile number and date of birth, and each person's name watermarked on every screen.</span></div></li>
     <li><i class="dot">2</i><div><b>The Roll</b><span>Members, classes, auxiliaries and households, using Discipline categories: Full, New, Preparatory and Affiliated.</span></div></li>
-    <li><i class="dot">3</i><div><b>My Giving</b><span>The CSF captures giving and each member sees their own record by month, R0 months included.</span></div></li>
+    <li><i class="dot">3</i><div><b>My Giving</b><span>The Finance Committee captures giving and each member sees their own record by month, R0 months included.</span></div></li>
     <li><i class="dot">4</i><div><b>My Walk</b><span>Sunday attendance that gives the Quarterly Conference a true average.</span></div></li>
     <li><i class="dot">5</i><div><b>Worship</b><span>The order of service and notices on every phone.</span></div></li>
-    <li><i class="dot">6</i><div><b>Leaders' rooms</b><span>Class leaders, the CSF and the pastor each see what belongs to their office.</span></div></li>
+    <li><i class="dot">6</i><div><b>Leaders' rooms</b><span>Class leaders, the Finance Committee and the pastor each see what belongs to their office.</span></div></li>
   </ul>
   <p>Later rooms: board meetings and minutes, prayer ministry, care cards, induction for new officers, requisitions, and plans with monthly reports.</p>
   <div class="seal">
@@ -244,7 +244,7 @@ const cls3=[
  ['Bro. Sipho Andrew Zulu','Giving',[0,0,0]],['Sis. Boitumelo Faith Kgosi','Tither',[650,650,700]]];
 const attend=[176,168,181,159,172,190,177,184]; // last 8 Sundays, sample
 const roll=212;
-const svc=[['Prelude and Call to Worship','Steward on duty'],['Hymn: Holy, Holy, Holy','Hymn number given by the pastor'],['Prayer','Sis. Mpho Lydia Ndlovu'],['Scripture Lesson','Psalm 100'],['Hymn: Blessed Assurance','Hymn number given by the pastor'],['Announcements','Church Secretary'],['Sermon','Rev. Tebogo Thobane'],['Offering and Doxology','CSF'],['Benediction','Pastor']];
+const svc=[['Prelude and Call to Worship','Steward on duty'],['Hymn: Holy, Holy, Holy','Hymn number given by the pastor'],['Prayer','Sis. Mpho Lydia Ndlovu'],['Scripture Lesson','Psalm 100'],['Hymn: Blessed Assurance','Hymn number given by the pastor'],['Announcements','Church Secretary'],['Sermon','Rev. Tebogo Thobane'],['Offering and Doxology','Finance Committee'],['Benediction','Pastor']];
 const pals={'Brick red':['#8c3220','light-dark(#a33d27,#e88a6e)','#a8442a','#3d120a'],'Church wood':['#6b4423','light-dark(#85562d,#d9a46e)','#8a5a2e','#2e1b0b'],'Table green':['#1f6b45','light-dark(#23804f,#74c497)','#2a7d52','#0c2a1b'],'Royal blue':['#1d3b6b','light-dark(#2a5296,#7aa2e8)','#2a4f8f','#0f1f3d']};
 let pal='Table green';
 function setPal(n){if(!pals[n])n='Table green';pal=n;const r=document.documentElement.style,[a,b,c,d]=pals[n];r.setProperty('--wine',a);r.setProperty('--wine2',b);r.setProperty('--d1',c);r.setProperty('--d2',d);const p=document.getElementById('pal');if(p)p.innerHTML='<span>Choose your colours:</span>'+Object.keys(pals).map(k=>`<button data-p="${k}" aria-pressed="${k===pal}" aria-label="${k}" title="${k}" style="background:${pals[k][2]}"></button>`).join('');document.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>setPal(x.dataset.p))}
@@ -252,7 +252,7 @@ let me=null,tab='home',counted=[],confirmed=false,warned=false;
 
 const ic={dev:'<path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',roll:'<path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/>',home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',give:'<path d="M4 7h16v12H4zM4 11h16M12 7v12"/>',walk:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',worship:'<path d="M12 3v18M7 8h10"/>',cls:'<path d="M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-4 3-6 6-6s6 2 6 6M14 14c3 0 8 1 8 6"/>',csf:'<path d="M4 6h16v4H4zM6 10v10h12V10M10 14h4"/>',desk:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
 const tabsFor=r=>{if(me&&me.real&&r==='pastor')return [['roll','Roll'],['dev','Devotion'],['worship','Worship'],['cal','Calendar'],['desk','Desk']];if(me&&me.real)return [['home','Home'],['dev','Devotion'],['worship','Worship'],['cal','Calendar'],['give','My Giving']];const t=[['home','Home'],['give','My Giving'],['walk','My Walk'],['worship','Worship']];
- if(r==='leader'||r==='pastor')t.push(['cls','My Class']);if(r==='csf'||r==='pastor')t.push(['csf','CSF']);if(r==='pastor')t.push(['desk','Desk']);return t};
+ if(r==='leader'||r==='pastor')t.push(['cls','My Class']);if(r==='csf'||r==='pastor')t.push(['csf','Finance']);if(r==='pastor')t.push(['desk','Desk']);return t};
 
 function door(){
  $('#wm').textContent='';
@@ -291,7 +291,7 @@ function signin(){
   }catch(x){$('#err').textContent='The roll could not be opened. Check your connection and try again.'}
   b.disabled=false;b.textContent='Open'};
  $('#bk').onclick=door;
- $('#sm').onclick=()=>{$('#smp').innerHTML=`<p style="margin-top:10px;font-size:14px;color:#f1e3d6">Sample rooms, with invented members:</p><div class="codes">${Object.entries(users).map(([c,u])=>`<button class="chip" data-c="${c}">${({member:'Member',leader:'Class leader',csf:'CSF',pastor:'Pastor'})[u.role]} · ${c}</button>`).join('')}</div>`;document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>go(b.dataset.c))};
+ $('#sm').onclick=()=>{$('#smp').innerHTML=`<p style="margin-top:10px;font-size:14px;color:#f1e3d6">Sample rooms, with invented members:</p><div class="codes">${Object.entries(users).map(([c,u])=>`<button class="chip" data-c="${c}">${({member:'Member',leader:'Class leader',csf:'Finance Committee',pastor:'Pastor'})[u.role]} · ${c}</button>`).join('')}</div>`;document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>go(b.dataset.c))};
  $('#pd').onclick=pastorIn;
 }
 function pastorIn(){
@@ -607,7 +607,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612162030';
+const BUILD='202612162045';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
@@ -640,7 +640,7 @@ function home(){return `
  <div class="card"><h3>Your place</h3><div class="row"><span>Class</span><b>${esc(me.cls)}</b></div><div class="row"><span>Auxiliary</span><b>${esc(me.aux)}</b></div><div class="row"><span>Membership</span><span class="tag">${esc(me.status)}</span></div></div>
  <div class="card"><h3>Coming up</h3><div class="row"><span>Tuesday Bible Study</span><b>18h00</b></div><div class="row"><span>Holy Communion</span><b>3 January</b></div><div class="row"><span>Quarterly Conference</span><b>17 January</b></div><div class="row"><span>Covenant Offering</span><b>2027, date to come</b></div>
  <p class="lbl" style="margin:10px 0 0">Communion Sunday: Family Offering envelope ready, Bible, hymn book and white attire.</p></div>`}
-function give(){if(!me.give)return `<div class="card"><h3>My Giving</h3><p class="lbl" style="margin:0">Your own giving shows here once the CSF captures it. ${me.real?'':"Open the Desk to see a member's view, or sign in with code 1001."}</p></div>`;const tot=me.give.reduce((a,b)=>a+b,0),mx=Math.max(...me.give);return `
+function give(){if(!me.give)return `<div class="card"><h3>My Giving</h3><p class="lbl" style="margin:0">Your own giving shows here once the Finance Committee captures it. ${me.real?'':"Open the Desk to see a member's view, or sign in with code 1001."}</p></div>`;const tot=me.give.reduce((a,b)=>a+b,0),mx=Math.max(...me.give);return `
  <div class="card"><span class="tag">${esc(me.band)}</span><div class="grid2" style="margin-top:12px"><div class="stat"><span class="lbl">2026 so far</span><b>${R(tot)}</b></div><div class="stat"><span class="lbl">Months with R0</span><b>${me.give.filter(x=>!x).length}</b></div></div></div>
  <div class="card"><h3>By month</h3>${me.give.map((v,i)=>`<div class="row" style="display:grid;grid-template-columns:40px 1fr 70px"><span>${months[i]}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><span class="num" style="color:${v?'inherit':'var(--warn)'}">${R(v)}</span></div>`).join('')}</div>
  <div class="card"><h3>My covenant</h3><p class="lbl" style="margin:0 0 8px">Covenant Offering 2027 · sample</p><div class="row"><span>I pledged</span><b class="num">R1,200</b></div><div class="row"><span>Paid so far</span><b class="num">R450</b></div><div class="bar" style="height:12px;margin:6px 0 4px"><i style="width:37.5%"></i></div><p class="lbl" style="margin:0 0 10px">R750 to go. Pay in parts any Sunday or by EFT.</p><button class="ghost" data-msg="Thank you. Your covenant is noted.">Update my pledge</button></div>
