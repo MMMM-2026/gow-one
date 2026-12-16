@@ -84,7 +84,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
   <div class="seal">
     <svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="var(--wine)"/><circle cx="30" cy="30" r="23" fill="none" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="2 3"/><text x="30" y="37" text-anchor="middle" font-family="Marcellus,serif" font-size="20" fill="#c9a227">BW</text></svg>
     <div><p><b>Bezalel Works</b></p><p style="color:var(--soft)">Filled with skill to make, and given the gift to teach. Exodus 35:34 to 35</p>
-    <a class="wa" href="https://wa.me/27731567117?text=Moruti%2C%20in%20Gow%20One%20I%20would%20also%20like%3A%20">Tell Moruti what more you need</a><p class="lbl" style="margin:6px 0 0">Rev. T.R. Thobane · WhatsApp 073 156 7117</p></div>
+    <a class="wa" href="https://wa.me/27731567117?text=Moruti%2C%20in%20Gow%20One%20I%20would%20also%20like%3A%20">Tell Moruti what more you need</a><p class="lbl" style="margin:6px 0 0">The Reverend Tebogo Rachel Thobane · WhatsApp 073 156 7117</p></div>
   </div>
 </aside>
 </div>
@@ -236,7 +236,7 @@ const users={
  '1001':{name:'Sis. Nomvula Grace Dlamini',role:'member',cls:'Class 3',aux:'WMS',status:'Full Member',band:'Working towards a full tithe',give:[300,300,0,300,350,350,350,0,350,400,400],sundays:[1,1,0,1,1,1,0,1,1,1,1,1]},
  '2002':{name:'Bro. Themba Joseph Mahlangu',role:'leader',cls:'Class 3',aux:'Sons of Allen',status:'Full Member',band:'Tither',give:[1200,1200,1200,1200,1250,1250,1250,1250,1250,1300,1300],sundays:[1,1,1,1,0,1,1,1,1,1,1,1]},
  '3003':{name:'Sis. Zanele Ruth Khumalo',role:'csf',cls:'Class 6',aux:'CMLF',status:'Full Member',band:'Tither',give:[900,900,900,900,900,950,950,950,950,950,950],sundays:[1,1,1,1,1,1,1,0,1,1,1,1]},
- '4004':{name:'Rev. Tebogo Thobane',role:'pastor',cls:'Pastor in charge',aux:'Ex officio, all boards',status:'Pastor',band:'',give:null,sundays:null}
+ '4004':{name:'The Reverend Tebogo Rachel Thobane',role:'pastor',cls:'Pastor in charge',aux:'Ex officio, all boards',status:'Pastor',band:'',give:null,sundays:null}
 };
 const cls3=[
  ['Sis. Nomvula Grace Dlamini','Giving',[350,400,400]],['Bro. Lebogang Peter Seleka','Tither',[800,800,850]],
@@ -245,7 +245,7 @@ const cls3=[
  ['Bro. Sipho Andrew Zulu','Giving',[0,0,0]],['Sis. Boitumelo Faith Kgosi','Tither',[650,650,700]]];
 const attend=[176,168,181,159,172,190,177,184]; // last 8 Sundays, sample
 const roll=212;
-const svc=[['Prelude and Call to Worship','Steward on duty'],['Hymn: Holy, Holy, Holy','Hymn number given by the pastor'],['Prayer','Sis. Mpho Lydia Ndlovu'],['Scripture Lesson','Psalm 100'],['Hymn: Blessed Assurance','Hymn number given by the pastor'],['Announcements','Church Secretary'],['Sermon','Rev. Tebogo Thobane'],['Offering and Doxology','Finance Committee'],['Benediction','Pastor']];
+const svc=[['Prelude and Call to Worship','Steward on duty'],['Hymn: Holy, Holy, Holy','Hymn number given by the pastor'],['Prayer','Sis. Mpho Lydia Ndlovu'],['Scripture Lesson','Psalm 100'],['Hymn: Blessed Assurance','Hymn number given by the pastor'],['Announcements','Church Secretary'],['Sermon','The Reverend Tebogo Rachel Thobane'],['Offering and Doxology','Finance Committee'],['Benediction','Pastor']];
 const pals={'Brick red':['#8c3220','light-dark(#a33d27,#e88a6e)','#a8442a','#3d120a'],'Church wood':['#6b4423','light-dark(#85562d,#d9a46e)','#8a5a2e','#2e1b0b'],'Table green':['#1f6b45','light-dark(#23804f,#74c497)','#2a7d52','#0c2a1b'],'Royal blue':['#1d3b6b','light-dark(#2a5296,#7aa2e8)','#2a4f8f','#0f1f3d']};
 let pal='Table green';
 function setPal(n){if(!pals[n])n='Table green';pal=n;const r=document.documentElement.style,[a,b,c,d]=pals[n];r.setProperty('--wine',a);r.setProperty('--wine2',b);r.setProperty('--d1',c);r.setProperty('--d2',d);const p=document.getElementById('pal');if(p)p.innerHTML='<span>Choose your colours:</span>'+Object.keys(pals).map(k=>`<button data-p="${k}" aria-pressed="${k===pal}" aria-label="${k}" title="${k}" style="background:${pals[k][2]}"></button>`).join('');document.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>setPal(x.dataset.p))}
@@ -261,12 +261,12 @@ function door(){
  <img class="emb photo" src="${PHOTO}" width="200" height="200" alt="F.M. Gow Memorial AME Church, Daveyton">
  <h1>F.M. Gow Memorial</h1><div class="sub">African Methodist Episcopal Church · Daveyton</div>
  <blockquote>We are about God and nothing less or more.</blockquote>
- <button class="big" id="in">Come in</button>${svNow().when!=='after'?`<p style="margin:16px 0 0"><button class="svy" id="svd" style="cursor:pointer">${svNow().when==='today'?'Today':esc(SV.short)}: Holy Communion Sunday · ${SV.start}</button></p>`:''}<p style="margin:18px 0 0">${svy('Not on the roll yet? Complete the membership survey')}</p>${isApp()?'':'<button class="instd" data-inst="1"><img src="icon-192.png" alt=""><span><b>Put Gow One on my phone</b><small>One tap, with our church on the icon</small></span></button>'}</div></section><div class="pal" id="pal"></div><div class="demo" style="background:var(--d2);color:#e9cf7a">Prepared for Rev. Tebogo Thobane<span id="ri"></span></div>`;
+ <button class="big" id="in">Come in</button>${svNow().when!=='after'?`<p style="margin:16px 0 0"><button class="svy" id="svd" style="cursor:pointer">${svNow().when==='today'?'Today':esc(SV.short)}: Holy Communion Sunday · ${SV.start}</button></p>`:''}<p style="margin:18px 0 0">${svy('Not on the roll yet? Complete the membership survey')}</p>${isApp()?'':'<button class="instd" data-inst="1"><img src="icon-192.png" alt=""><span><b>Put Gow One on my phone</b><small>One tap, with our church on the icon</small></span></button>'}</div></section><div class="pal" id="pal"></div><div class="demo" style="background:var(--d2);color:#e9cf7a">Prepared for The Reverend Tebogo Rachel Thobane<span id="ri"></span></div>`;
  $('#in').onclick=signin;if($('#svd'))$('#svd').onclick=svScreen;setPal(pal);getRoll().then(r=>{const e=$('#ri');if(e)e.textContent=' · roll updated '+fmt(r.updated)}).catch(()=>{});
 }
 /* ---- The real roll: from the membership survey ---- */
 const LEAD={"Basothong 1": "Sis. Motshwene", "Basothong 2": "Sis. Ranyawa", "Basothong 3 & Vergenoeg": "Bro. Moema", "Extension 2 & 6": "Sis. Nxumalo", "Extension 3": "Sis. Moema", "Etwatwa": "Sis. Tobias", "Eastvale and Springs": "Bro. Marota", "Swazi": "Sis. Mokone", "Crystal Park": "Sis. Mabena", "Cloverdene": "Sis. Ntaka", "EmaXhoseni": "Sis. Mayekiso", "Benoni": "Sis. More"};
-const CH={"app": "Gow One", "church": "F.M. Gow Memorial", "short": "F.M. Gow Memorial", "place": "Daveyton", "survey": "https://forms.cloud.microsoft/r/ZdNhz0PUGk", "url": "https://mmmm-2026.github.io/gow-one", "repo": "gow-one", "pastor": "Rev. T.R. Thobane", "close": "We are about God and nothing less or more."};
+const CH={"app": "Gow One", "church": "F.M. Gow Memorial", "short": "F.M. Gow Memorial", "place": "Daveyton", "survey": "https://forms.cloud.microsoft/r/ZdNhz0PUGk", "url": "https://mmmm-2026.github.io/gow-one", "repo": "gow-one", "pastor": "The Reverend Tebogo Rachel Thobane", "close": "We are about God and nothing less or more."};
 let ROLL=null,PR=null,rq='',rc='',rsel=null;
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const fmt=d=>{if(!d)return '';const[y,m,dd]=d.split('-').map(Number);return dd+' '+MON[m-1]+' '+y};
@@ -372,20 +372,20 @@ async function addResponses(file){const o=$('#xo');o.innerHTML='<p class="lbl">R
   $('#pv').onclick=async()=>{ROLL=nr;PR=await RollKit.openPastor(nr,me.pass);tab='roll';rsel=null;app()};
  }catch(x){o.innerHTML=`<p class="lbl" style="color:var(--warn)">${esc(x&&x.message||'The file could not be read.')}</p>`}}
 /* ---- Today's service ---- */
-const SV={title:'Holy Communion Sunday',theme:'Holy Communion',host:'Rev. T.R. Thobane',attire:'White, as for Holy Communion',addr:'10826 Letwaba Street, Daveyton 1520',bless:'Come, the Table is set',date:'2026-12-20',day:'Sunday, 20 December 2026',short:'Sun 20 Dec',place:'F.M. Gow Memorial',start:'09:00',
+const SV={title:'Holy Communion Sunday',theme:'Holy Communion',host:'The Reverend Tebogo Rachel Thobane',attire:'White, as for Holy Communion',addr:'10826 Letwaba Street, Daveyton 1520',bless:'Come, the Table is set',date:'2026-12-20',day:'Sunday, 20 December 2026',short:'Sun 20 Dec',place:'F.M. Gow Memorial',start:'09:00',
  map:'https://www.google.com/maps/search/?api=1&query=10826+Letwaba+Street+Daveyton+1520',
  items:[],circles:[]};
 /* Order of service for Holy Communion Sunday, as given by Rev. S.Z. Moremi */
 const OOS=[['Processional','The Reverend Tebogo Rachel Thobane, Licentiates, Bareri and Choir'],['Liturgical Leader','The Reverend Thokozane Sangweni'],['Doxology','Chanted'],['Call to Worship','The Reverend Tebogo Rachel Thobane'],['Hymn','Sis. Violet Moloko'],['Prayer','Sis. Limakatso Susana Nxumalo'],['Hymn','Church Choir'],['Altar Call','Lic. Tholakele Imogine Mashazi'],['Scripture Reading','Bro. Hendrik Zulu Buda, Bro. Orepheletse Lesedi Mokgawa and Bro. Kgotlelelo Marota'],['The Decalogue','The Reverend Thokozane Sangweni'],['Benevolent Offering','Bro. Tshepo Tumelo Matenche'],['Notices','Sis. Kamo Tele / Sis. Lesego Tshabalala'],['Finance Report',''],['Music Ministry','Church School, ACE League and Church Choir'],['Offering and Blessing',''],['Te Deum','All'],['Sermon','The Reverend Tebogo Rachel Thobane'],['Call to Discipleship','The Reverend Tebogo Rachel Thobane'],['Holy Communion','The Reverend Tebogo Rachel Thobane, Chief Celebrant'],['Fellowship Hymn',''],["Apostles' Creed",''],['Benediction','The Reverend Tebogo Rachel Thobane'],['Recessional','']];
 function oosCard(){return `<div class="card oos"><h3>Order of service</h3><p class="lbl" style="margin:0 0 10px">${esc(SV.day)} · ${SV.start}</p><ol class="oosl">${OOS.map(([a,b])=>`<li><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:''}</li>`).join('')}</ol></div>`}
 /* Saturday's workshop for the Stewards and Trustees */
-const WS={title:'Steward and Trustee Board Induction Workshop',date:'2026-12-19',day:'Saturday, 19 December 2026',start:'10:00',addr:'10826 Letwaba Street, Daveyton',host:'BOCE Director Bro. R. Mabogoane',with:'Rev. T.R. Thobane'};
+const WS={title:'Steward and Trustee Board Induction Workshop',date:'2026-12-19',day:'Saturday, 19 December 2026',start:'10:00',addr:'10826 Letwaba Street, Daveyton',host:'BOCE Director Bro. R. Mabogoane',with:'The Reverend Tebogo Rachel Thobane'};
 /* Moruti's word to the members after Casual Wear Sunday */
 const MW={id:'thanks-2026-12-13',until:'2026-12-20',title:'Thank you, F.M. Gow',
  body:['Beloved family of F.M. Gow,','Thank you for coming out to Marivate Park on Sunday. To see you worshipping in the open air, testifying, praying together and sharing a meal as one family filled my heart with joy. You made it a day to remember, and I thank God for every one of you.','Carry this word with you into the week:'],
  verse:'“Ye are of God, little children, and have overcome them: because greater is he that is in you, than he that is in the world.”',ref:'1 John 4:4',
  close:['Whatever you face this week, at work, at home or in your own heart, remember who lives in you. You do not face it alone.','I will see you at the Lord’s Table on Sunday.'],
- sign:'With love, Rev. T.R. Thobane'};
+ sign:'With love, The Reverend Tebogo Rachel Thobane'};
 const MWA='27731567117';
 const hm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
 function svNow(){const t=new Date(),d=todayISO(),n=t.getHours()*60+t.getMinutes();if(d<SV.date)return{when:'before'};if(d>SV.date)return{when:'after'};let i=-1;(SV.items||[]).forEach((x,k)=>{if(hm(x[0])<=n)i=k});return{when:'today',i,n}}
@@ -440,7 +440,7 @@ const SL=[
  ()=>`<p class="lk">Not on the roll yet?</p><h2 class="lh">Complete the survey</h2><div class="lqr">${QRSVY}</div><p class="ls">One form per adult member. Parents complete it for their children under 18.</p>`,
  ()=>`<p class="lk">Step 3</p><h2 class="lh">Put it on your phone</h2><div class="ltiles two"><div><b>Android</b><span>Tap "Put it on my phone" on Home, then Install</span></div><div><b>iPhone</b><span>In Safari tap Share, then Add to Home Screen</span></div></div><img src="icon-192.png" class="lic" alt=""><p class="ls">Our church on your home screen</p>`,
  ()=>`<p class="lk">Your information</p><h2 class="lh">Kept safe</h2><p class="ls" style="max-width:30ch">You see only your own details. The roll is locked, and only the pastor holds the key. Given with your consent, used for the care of the church.</p>`,
- ()=>`<img src="${PHOTO}" class="lph" alt=""><p class="lk">Sunday 13 December 2026</p><h1 class="lt">Gow One<br><span>is launched</span></h1><p class="ls">With Rev. T.R. Thobane</p><p class="lq">Come and be blessed</p>`];
+ ()=>`<img src="${PHOTO}" class="lph" alt=""><p class="lk">Sunday 13 December 2026</p><h1 class="lt">Gow One<br><span>is launched</span></h1><p class="ls">With The Reverend Tebogo Rachel Thobane</p><p class="lq">Come and be blessed</p>`];
 let ls_i=0;
 function launch(){ls_i=0;setPal(pal);drawL()}
 function drawL(){$('#wm').textContent='';$('#screen').innerHTML=`<section class="launch"><div class="lbody" id="lb">${SL[ls_i]()}</div><nav class="lnav"><button class="out" id="lx">Close</button><span class="ldots">${SL.map((_,i)=>`<i class="${i===ls_i?'on':''}"></i>`).join('')}</span><span><button class="out" id="lp" ${ls_i?'':'disabled'}>Back</button> <button class="big" id="ln" style="padding:10px 22px">${ls_i<SL.length-1?'Next':'Done'}</button></span></nav></section>`;
@@ -452,7 +452,7 @@ document.addEventListener('keydown',e=>{if(!$('.launch'))return;if(e.key==='Arro
 const CAL=[
  {d:'2026-12-13',t:'Casual Day',k:'env',n:'Casual Wear Sunday, Outdoor Worship Experience and Braai, Marivate Park, 09:00'},
  {d:'2026-12-19',t:'Steward and Trustee Board Induction Workshop',k:'church',n:'10:00 at the church, 10826 Letwaba Street, Daveyton. Host: BOCE Director Bro. R. Mabogoane'},
- {d:'2026-12-20',t:'Holy Communion',k:'church',n:'Holy Communion Sunday with Rev. T.R. Thobane, 09:00'},
+ {d:'2026-12-20',t:'Holy Communion',k:'church',n:'Holy Communion Sunday with The Reverend Tebogo Rachel Thobane, 09:00'},
  {d:'2027-01-10',t:'Covenant Offering',k:'env',n:'Bring your covenant envelope'},
  {d:'2027-01-16',t:'Church Conference',k:'church',n:'Appointments, nominations and elections for 2027'},
  {d:'2027-01-29',e:'2027-01-31',t:'Episcopal YPD Strategic Symposium',k:'epis',n:'Young People and Children\'s Division'},
@@ -555,10 +555,10 @@ const devOpen=x=>{const t=new Date(),[y,m,d]=x.d.split('-').map(Number);return t
 const devList=()=>(DEV||[]).filter(devOpen);
 function devToday(){return devList()[0]||null}
 function devCard(){const v=devToday();if(!v)return '';return `<button class="dvc" data-go="dev"><span class="hx">${v.d===todayISO()?'Today':esc(fmt(v.d))} · Daily devotion</span><b>${esc(devLead(v))}</b><span>${esc(v.ref)} · from Moruti</span></button>`}
-function devShare(v){return `*Daily Devotion · ${fmt(v.d)}*\n\n*Scripture: ${v.ref}*\n${v.scripture}\n\n*Word of Encouragement*\n${v.word}\n\n*Let Us Pray*\n${v.prayer}${v.decl?`\n\n*Declaration for Today*\n${v.decl}`:''}\n\nRev. T.R. Thobane\nF.M. Gow Memorial AME Church\nRead it in Gow One: ${CH.url}`}
+function devShare(v){return `*Daily Devotion · ${fmt(v.d)}*\n\n*Scripture: ${v.ref}*\n${v.scripture}\n\n*Word of Encouragement*\n${v.word}\n\n*Let Us Pray*\n${v.prayer}${v.decl?`\n\n*Declaration for Today*\n${v.decl}`:''}\n\nThe Reverend Tebogo Rachel Thobane\nF.M. Gow Memorial AME Church\nRead it in Gow One: ${CH.url}`}
 function devTab(){if(!DEV)return '<div class="card"><p class="lbl">Opening the devotion…</p></div>';const L=devList();if(!L.length){const nx=DEV[DEV.length-1];return `<div class="dvc" style="cursor:default"><span class="hx">Daily devotion</span><b>${nx?'Moruti\'s devotion opens '+(daysTo(nx.d)===0?'today':daysTo(nx.d)===1?'tomorrow':esc(fmt(nx.d)))+' at 05:00.':'No devotion yet.'}</b><span>Come back in the morning.</span></div>`}
  const v=L[devI]||L[0],said=dvl.get('amen-'+v.d),days=L.filter(x=>dvl.get('amen-'+x.d)).length;return `
- <div class="dev ${devBig?'big':''}"><div class="dvh"><div class="hx">${v.d===todayISO()?'Today':''} ${esc(fmt(v.d))}</div><h3>Daily Devotion</h3><p>Rev. T.R. Thobane</p></div>
+ <div class="dev ${devBig?'big':''}"><div class="dvh"><div class="hx">${v.d===todayISO()?'Today':''} ${esc(fmt(v.d))}</div><h3>Daily Devotion</h3><p>The Reverend Tebogo Rachel Thobane</p></div>
  <div class="dvs"><span class="ek">Scripture</span><b>${esc(v.ref)}</b><blockquote>${esc(v.scripture)}</blockquote><a class="lnk2" target="_blank" rel="noopener" href="https://www.bible.com/search/bible?q=${encodeURIComponent(v.ref)}">Read the whole chapter</a></div>
  <div class="dvb"><span class="ek">Word of Encouragement</span>${paras(v.word)}</div>
  <div class="dvb pray"><span class="ek">Let Us Pray</span>${paras(v.prayer)}</div>
@@ -612,7 +612,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612162240';
+const BUILD='202612162300';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
