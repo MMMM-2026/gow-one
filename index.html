@@ -40,6 +40,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
 .hero.hcw .svy{color:#7a4e10;border-color:#c9a04a;background:#fff}
 .hq{margin:14px 0 0;padding:12px 14px;border-left:0;border-radius:14px;background:#fff;border:1px solid #efe0b8;font:italic 600 17px/1.4 Marcellus,serif;color:#3a3224}
 .hq cite{display:block;margin-top:6px;font:700 12px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#9c6b1e}
+.oosl{margin:0;padding:0;list-style:none;counter-reset:o}.oosl li{counter-increment:o;display:flex;flex-direction:column;padding:10px 0 10px 40px;border-top:1px solid rgba(0,0,0,.08);position:relative}.oosl li:first-child{border-top:0}.oosl li:before{content:counter(o);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--wine,#1f6b45);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}.oosl b{font-size:17px}.oosl span{font-size:15px;opacity:.8}
 </style>
 </head>
 <body>
@@ -374,6 +375,9 @@ async function addResponses(file){const o=$('#xo');o.innerHTML='<p class="lbl">R
 const SV={title:'Holy Communion Sunday',theme:'Holy Communion',host:'Rev. T.R. Thobane',attire:'White, as for Holy Communion',addr:'10826 Letwaba Street, Daveyton 1520',bless:'Come, the Table is set',date:'2026-12-20',day:'Sunday, 20 December 2026',short:'Sun 20 Dec',place:'F.M. Gow Memorial',start:'09:00',
  map:'https://www.google.com/maps/search/?api=1&query=10826+Letwaba+Street+Daveyton+1520',
  items:[],circles:[]};
+/* Order of service for Holy Communion Sunday, as given by Rev. S.Z. Moremi */
+const OOS=[['Processional','Moruti, Lic., Bareri and Choir'],['Liturgical Leader','Rev. T. Sangweni'],['Doxology','Chanted'],['Call to Worship','The Reverend Tebogo Rachel Thobane'],['Hymn','Sis. Violet Moloko'],['Prayer','Sis. Limakatso Nxumalo'],['Hymn','Church Choir'],['Altar Call','Lic. Tholakele Mashazi'],['Scripture Reading','Bro. H. Buda, Bro. Lesedi Mokgawa and Bro. Kgotlelelo Marota'],['The Decalogue','Rev. Thokozane Sangweni'],['Benevolent Offering','Bro. Tumelo Matenche'],['Notices','Sis. Kamo Tele / Sis. Lesego Tshabalala'],['Finance Report',''],['Music Ministry','Church School, ACE League and Church Choir'],['Offering and Blessing',''],['Te Deum','All'],['Sermon','The Reverend Tebogo Rachel Thobane'],['Call to Discipleship','The Reverend Tebogo Rachel Thobane'],['Holy Communion','The Reverend Tebogo Rachel Thobane, Chief Celebrant'],['Fellowship Hymn',''],["Apostles' Creed",''],['Benediction','The Reverend Tebogo Rachel Thobane'],['Recessional','']];
+function oosCard(){return `<div class="card oos"><h3>Order of service</h3><p class="lbl" style="margin:0 0 10px">${esc(SV.day)} · ${SV.start}</p><ol class="oosl">${OOS.map(([a,b])=>`<li><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:''}</li>`).join('')}</ol></div>`}
 /* Saturday's workshop for the Stewards and Trustees */
 const WS={title:'Steward and Trustee Board Induction Workshop',date:'2026-12-19',day:'Saturday, 19 December 2026',start:'10:00',addr:'10826 Letwaba Street, Daveyton',host:'BOCE Director Bro. R. Mabogoane',with:'Rev. T.R. Thobane'};
 /* Moruti's word to the members after Casual Wear Sunday */
@@ -387,7 +391,7 @@ const hm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
 function svNow(){const t=new Date(),d=todayISO(),n=t.getHours()*60+t.getMinutes();if(d<SV.date)return{when:'before'};if(d>SV.date)return{when:'after'};let i=-1;(SV.items||[]).forEach((x,k)=>{if(hm(x[0])<=n)i=k});return{when:'today',i,n}}
 function svStatus(){const s=svNow();if(s.when==='after')return 'This service has ended. Thank you for coming.';if(s.when==='before')return 'Coming up on '+SV.day;if(s.i<0){if(!SV.items.length)return s.n<hm(SV.start)?'Today at '+SV.start:'Worship is on now';const m=hm(SV.items[0][0])-s.n;return 'Starts at '+SV.start+' · set up begins in '+(m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min'}return 'Now: '+SV.items[s.i][1]}
 function svCard(){return mwCard()+wsCard()+svCard1()}
-function svCard1(){const s=svNow();if(s.when==='after')return '';return `<div class="card svh"><div class="lbl">${s.when==='today'?'Today':esc(SV.day)}</div><h3 style="font-size:22px;margin-top:4px">${esc(SV.title)}</h3><p style="margin:4px 0 8px">${esc(SV.theme)} · ${esc(SV.attire)}<br>${esc(SV.addr)} at ${SV.start}</p><p class="tag">${esc(svStatus())}</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-go="worship">${SV.items.length?'Order of service':'See more'}</button><a class="ghost" href="${SV.map}" target="_blank" rel="noopener">Directions</a></p></div>`}
+function svCard1(){const s=svNow();if(s.when==='after')return '';return `<div class="card svh"><div class="lbl">${s.when==='today'?'Today':esc(SV.day)}</div><h3 style="font-size:22px;margin-top:4px">${esc(SV.title)}</h3><p style="margin:4px 0 8px">${esc(SV.theme)} · ${esc(SV.attire)}<br>${esc(SV.addr)} at ${SV.start}</p><p class="tag">${esc(svStatus())}</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-go="worship">${(SV.items.length||OOS.length)?'Order of service':'See more'}</button><a class="ghost" href="${SV.map}" target="_blank" rel="noopener">Directions</a></p></div>`}
 const svl={get:k=>{try{return localStorage.getItem('gow-sv-'+k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem('gow-sv-'+k,v)}catch(e){}}};
 function wsOn(){return todayISO()<=WS.date}
 function wsCard(){if(!wsOn())return '';const td=todayISO()===WS.date;return `<div class="card wsc"><div class="lbl">${td?'Today':esc(WS.day)} · ${WS.start}</div><h3 style="font-size:20px;margin-top:4px">${esc(WS.title)}</h3><p style="margin:6px 0 0">For our Stewards and Trustees. ${esc(WS.addr)}.<br>Host: ${esc(WS.host)}. With ${esc(WS.with)}.</p></div>`}
@@ -402,6 +406,7 @@ function worship(){const s=svNow();return `${mwCard()}${wsCard()}
  <blockquote class="hq">“For as often as ye eat this bread, and drink this cup, ye do shew the Lord’s death till he come.”<cite>1 Corinthians 11:26</cite></blockquote>
  <div class="hb"><a class="big" style="text-decoration:none;display:inline-block;padding:13px 22px" href="${SV.map}" target="_blank" rel="noopener">Directions</a><button class="svy" id="inv" style="cursor:pointer">Invite someone</button></div>
  <p class="hbl">${esc(SV.bless)}</p></section>
+ ${oosCard()}
  <div class="card"><h3>Prepare your heart</h3><p class="lbl" style="margin:0 0 8px">Before you come to the Table, take a quiet moment this week. Write what you want to bring before the Lord.</p><textarea class="field" id="tst" rows="3" placeholder="Lord, I bring to You…" aria-label="My preparation">${esc(svl.get('tst'))}</textarea><p class="lbl" style="margin:6px 0 0">Kept only on this phone.</p></div>
  <div class="card"><h3>A prayer request</h3><p class="lbl" style="margin:0 0 8px">Write your prayer request here and send it on WhatsApp to Moruti or your class leader.</p><textarea class="field" id="prq" rows="3" placeholder="Please pray for…" aria-label="My prayer request"></textarea><button class="btn" id="prs" style="margin-top:8px">Send on WhatsApp</button></div>`}
 function bindSvc(){
@@ -607,7 +612,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612162045';
+const BUILD='202612162230';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
