@@ -559,7 +559,7 @@ function bindUpd(){const u=$('#upd');if(u)u.onclick=()=>{$('#body').innerHTML=up
 
 /* ---- Daily devotion from Moruti ---- */
 let DEV=null,devI=0,devBig=false;
-async function getDev(){if(DEV)return DEV;let a=[];try{const r=await fetch('devotions.json?t='+Date.now(),{cache:'no-store'});a=await r.json()}catch(e){}const b=await apiDev(),m={};[...a,...b].forEach(x=>m[x.d]={...x,decl:/^[·\s]*$/.test(x.decl||'')?'':String(x.decl).trim()});DEV=Object.values(m).sort((x,y)=>y.d.localeCompare(x.d));return DEV}
+async function getDev(){if(DEV)return DEV;let a=[];try{const r=await fetch('devotions.json?t='+Date.now(),{cache:'no-store'});a=await r.json()}catch(e){}const b=await apiDev(),m={};[...a,...b].map(fixRef).forEach(x=>m[x.d]={...x,decl:/^[·\s]*$/.test(x.decl||'')?'':String(x.decl).trim()});DEV=Object.values(m).sort((x,y)=>y.d.localeCompare(x.d));return DEV}
 getDev().then(()=>{if(me&&(tab==='home'||tab==='dev'))app()});
 const paras=t=>esc(t).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
 const dvl={get:k=>{try{return localStorage.getItem('gow-dev-'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('gow-dev-'+k,v)}catch(e){}}};
@@ -591,8 +591,14 @@ const API='https://script.google.com/macros/s/AKfycbz47QLkqRQvZBFE_m788r1noZtgmn
 async function apiDev(){if(!API)return [];try{const r=await fetch(API+'?action=devotions&t='+Date.now());const j=await r.json();return j.ok?j.devotions:[]}catch(e){return []}}
 async function apiPost(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
 function tcRef(x){return x.replace(/[*"“”]/g,'').trim().toLowerCase().replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase())}
-function parseDev2(t){const L=t.replace(/\r/g,'').split('\n');let i=0;while(i<L.length&&!L[i].trim())i++;
- const ref=tcRef((L[i]||'').replace(/^\[[^\]]*\]\s*[^:]*:\s*/,''));i++;const sc=[],wd=[],pr=[],dc=[];let cur=sc;
+/* Moruti may start with the date: it is skipped, and the reference is taken from the scripture line */
+const MONRE='(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)';
+const DATERE=new RegExp('^[\\s*]*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\\s*)?(?:\\d{4}-\\d\\d-\\d\\d(?:T[\\d:.]+Z?)?|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?'+MONRE+'\\b[,\\s]*(?:\\d{4})?|'+MONRE+'\\s+\\d{1,2}(?:st|nd|rd|th)?[,\\s]*(?:\\d{4})?)[\\s*.:]*$','i');
+const REFRE=/^[\s*"“]*((?:[1-3]\s*)?[A-Za-z]+(?:\s+[A-Za-z]+){0,2}\s+\d{1,3}(?::\d{1,3}(?:\s*[-–,]\s*\d{1,3}(?::\d{1,3})?)*)?)[*:.]*(?=\s|["“]|$)\s*/;
+function fixRef(v){if(!DATERE.test(String(v.ref||'')))return v;const m=String(v.scripture||'').match(REFRE);return m?{...v,ref:tcRef(m[1]).replace(/–/g,'-'),scripture:v.scripture.slice(m[0].length).trim()}:{...v,ref:''}}
+function parseDev2(t){const L=t.replace(/\r/g,'').split('\n');let i=0;const strip=x=>(x||'').replace(/^\[[^\]]*\]\s*[^:]*:\s*/,'');while(i<L.length&&(!L[i].trim()||DATERE.test(strip(L[i]))))i++;
+ const first=strip(L[i]),rm=first.match(REFRE);if(rm&&first.slice(rm[0].length).trim())L.splice(i,1,rm[1],first.slice(rm[0].length));else L[i]=first;
+ const ref=tcRef(L[i]||'').replace(/–/g,'-');i++;const sc=[],wd=[],pr=[],dc=[];let cur=sc;
  for(;i<L.length;i++){const l=L[i],ph=/^\s*\*?(prayer|let us pray)\*?\s*:?\s*/i,dh=/^\s*\*?declaration( for today)?\*?\s*:?\s*/i;
   if(ph.test(l)&&l.replace(ph,'').length<l.length&&/^\s*\*?(prayer|let us pray)\*?\s*(:|$)/i.test(l)){cur=pr;const r=l.replace(ph,'').trim();if(r)pr.push(r);continue}
   if(dh.test(l)&&/^\s*\*?declaration( for today)?\*?\s*(:|$)/i.test(l)){cur=dc;const r=l.replace(dh,'').trim();if(r)dc.push(r);continue}
@@ -606,7 +612,7 @@ function parseDev(t){if(!/^\s*\*?(scripture|word of encouragement)\*?\s*:/im.tes
  const sl=o.scripture.split('\n'),ref=sl[0].replace(/[*"“”]/g,'').trim(),sc=sl.slice(1).join('\n').trim();
  return{ref,scripture:sc,word:o.word,prayer:o.prayer,decl:o.decl.replace(/^\*|\*$/g,'')}}
 function postCard(){const tm=new Date();tm.setDate(tm.getDate()+1);const d=new Date(tm.getTime()-tm.getTimezoneOffset()*6e4).toISOString().slice(0,10);
- return `<div class="card svh"><h3>Post a devotion</h3>${API?'':'<p class="lbl" style="color:var(--warn);margin:0 0 8px">Waiting for the connection to be switched on.</p>'}<p class="lbl" style="margin:0 0 10px">Paste your WhatsApp devotion just as you wrote it, with the scripture reference on the first line and PRAYER: before the prayer. Choose the day. It opens for everyone at 05:00 that morning.</p>
+ return `<div class="card svh"><h3>Post a devotion</h3>${API?'':'<p class="lbl" style="color:var(--warn);margin:0 0 8px">Waiting for the connection to be switched on.</p>'}<p class="lbl" style="margin:0 0 10px">Paste your WhatsApp devotion just as you wrote it, with the scripture first and PRAYER: before the prayer. Choose the day. It opens for everyone at 05:00 that morning.</p>
  <label class="ul"><span>Day</span><input class="field" type="date" id="pdd" value="${d}"></label><textarea class="field" id="ptx" rows="8" style="margin-top:8px" placeholder="Scripture: …"></textarea><div id="pvw"></div><button class="btn" id="pchk" style="margin-top:8px">Preview</button></div>`}
 function bindPost(){const c=$('#pchk');if(!c)return;c.onclick=()=>{const v=parseDev($('#ptx').value),ok=v.ref&&v.word;
  $('#pvw').innerHTML=`<div class="pv">${ok?'':'<p style="color:var(--warn)">I could not find the scripture reference and the message. Check that the reference is on the first line.</p>'}<p><b>${esc(v.ref||'No scripture reference')}</b></p><p class="lbl">${esc(v.scripture).slice(0,140)}…</p><p class="lbl">Word: ${esc(v.word).slice(0,90)}…</p><p class="lbl">Prayer: ${esc(v.prayer).slice(0,90)}…</p>${v.decl?`<p><b>Declaration:</b> ${esc(v.decl)}</p>`:''}${ok?`<button class="big" id="ppost" style="width:100%" ${API?'':'disabled'}>Post for ${esc(fmt($('#pdd').value))}</button>`:''}</div>`;
@@ -624,7 +630,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612221800';
+const BUILD='202612221950';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
