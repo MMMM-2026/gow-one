@@ -29,6 +29,10 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
 .mwc p{margin:0 0 10px;line-height:1.55}
 .mwc blockquote{margin:4px 0 12px;padding:12px 14px;border-radius:14px;background:light-dark(#f6ead0,#3d2f12);font:italic 600 19px/1.4 Marcellus,serif}
 .mwc cite{display:block;margin-top:6px;font:700 12px/1 inherit;letter-spacing:.14em;text-transform:uppercase;font-style:normal}
+.wph{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4px 12px;padding:0 4px 4px}
+.wph figure{flex:0 0 88%;margin:0;scroll-snap-align:center}
+.wph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.wph figcaption{font-size:13px;margin-top:6px;opacity:.8}
 .mwc .sg{font-style:italic;font-weight:600}
 .mwa .big,.mwa .btn{width:100%}
 .wsc{border:1px solid light-dark(#cfd8d2,#34403a)}
@@ -380,12 +384,14 @@ const OOS=[['Processional','The Reverend Tebogo Rachel Thobane, Licentiates, Bar
 function oosCard(){return `<div class="card oos"><h3>Order of service</h3><p class="lbl" style="margin:0 0 10px">${esc(SV.day)} · ${SV.start}</p><ol class="oosl">${OOS.map(([a,b])=>`<li><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:''}</li>`).join('')}</ol></div>`}
 /* Saturday's workshop for the Stewards and Trustees */
 const WS={title:'Steward and Trustee Board Induction Workshop',date:'2026-12-19',day:'Saturday, 19 December 2026',start:'10:00',addr:'10826 Letwaba Street, Daveyton',host:'BOCE Director Bro. Johannes Reginald Mabogoane',with:'The Reverend Tebogo Rachel Thobane'};
-/* Moruti's word to the members after Casual Wear Sunday */
-const MW={id:'thanks-2026-12-13',until:'2026-12-20',title:'Thank you, F.M. Gow',
- body:['Beloved family of F.M. Gow,','Thank you for coming out to Marivate Park on Sunday. To see you worshipping in the open air, testifying, praying together and sharing a meal as one family filled my heart with joy. You made it a day to remember, and I thank God for every one of you.','Carry this word with you into the week:'],
- verse:'“Ye are of God, little children, and have overcome them: because greater is he that is in you, than he that is in the world.”',ref:'1 John 4:4',
- close:['Whatever you face this week, at work, at home or in your own heart, remember who lives in you. You do not face it alone.','I will see you at the Lord’s Table on Sunday.'],
- sign:'With love, The Reverend Tebogo Rachel Thobane'};
+/* Moruti's thank you after the Induction Workshop of 19 December */
+const MW={id:'thanks-2026-12-19',until:'2027-01-10',title:'Thank you for coming',
+ photos:[['photos/workshop-1.jpg','A happy moment during the training'],['photos/workshop-2.jpg','Our leaders listening and learning'],['photos/workshop-3.jpg','Sharing with one another']],
+ body:['Dear Stewards, Trustees and all who came,','Thank you for giving your Saturday to the Induction Workshop on 19 December. You came, you listened, you asked questions and you shared. That tells me you take the work of God seriously.','Thank you also to our Local BOCE, who prepared the training and taught us.'],
+ verse:'“Moreover it is required in stewards, that a man be found faithful.”',ref:'1 Corinthians 4:2',
+ close:['Let us now go and use what we have learned. If you missed the workshop, or want to read it again, the slides are here in Gow One.','God bless you and your families.'],
+ amen:'Amen, Moruti 🙏\nThank you for the Induction Workshop. May God find us faithful.',
+ sign:'The Reverend Tebogo Rachel Thobane'};
 const MWA='27731567117';
 const hm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
 function svNow(){const t=new Date(),d=todayISO(),n=t.getHours()*60+t.getMinutes();if(d<SV.date)return{when:'before'};if(d>SV.date)return{when:'after'};let i=-1;(SV.items||[]).forEach((x,k)=>{if(hm(x[0])<=n)i=k});return{when:'today',i,n}}
@@ -399,10 +405,13 @@ function slBtns(){return `<div style="display:flex;gap:8px;margin-top:12px"><a c
 function slCard(){if(wsOn()||todayISO()>'2027-01-31')return '';return `<div class="card wsc"><div class="lbl">Board induction</div><h3 style="font-size:20px;margin-top:4px">Steward and Trustee slides</h3><p style="margin:6px 0 0">Read the induction slides again, and zoom in on any slide.</p>${slBtns()}</div>`}
 function helpCard(){return `<div class="card"><div class="lbl">New to Gow One?</div><h3 style="font-size:20px;margin-top:4px">How to use Gow One</h3><p style="margin:6px 0 0">Step by step, and why we ask the questions in the survey.</p><a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="help.html">Open the guide</a></div>`}
 function mwOn(){return todayISO()<MW.until}
-function mwCard(){if(!mwOn())return '';const said=svl.get('mw-'+MW.id);return `<div class="card mwc"><span class="ek">A word from Moruti</span><h3>${esc(MW.title)}</h3>${MW.body.map(p=>`<p>${esc(p)}</p>`).join('')}<blockquote>${esc(MW.verse)}<cite>${esc(MW.ref)}</cite></blockquote>${MW.close.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="sg">${esc(MW.sign)}</p>
+function mwCard(){if(!mwOn())return '';const said=svl.get('mw-'+MW.id);return `<div class="card mwc"><span class="ek">A word from Moruti</span><h3>${esc(MW.title)}</h3><div class="wph">${(MW.photos||[]).map(([f,c])=>`<figure><img src="${f}" alt="${esc(c)}" loading="lazy" width="1000" height="750"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${MW.body.map(p=>`<p>${esc(p)}</p>`).join('')}<blockquote>${esc(MW.verse)}<cite>${esc(MW.ref)}</cite></blockquote>${MW.close.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="sg">${esc(MW.sign)}</p>
  <div class="mwa"><button class="${said?'btn':'big'}" id="mwamen">${said?'Amen. Sent to Moruti':'Amen, thank you Moruti'}</button></div>
  <label class="ul" style="margin-top:10px"><span>Or write to Moruti in your own words</span></label><textarea class="field" id="mwtx" rows="2" placeholder="Thank you, Moruti…" aria-label="My message to Moruti"></textarea><button class="btn" id="mwsend" style="margin-top:8px">Send to Moruti on WhatsApp</button></div>`}
-function worship(){const s=svNow();return `${mwCard()}${wsCard()}${slCard()}
+function prCard(){return `<div class="card"><h3>A prayer request</h3><p class="lbl" style="margin:0 0 8px">Write your prayer request here and send it on WhatsApp to Moruti or your class leader.</p><textarea class="field" id="prq" rows="3" placeholder="Please pray for…" aria-label="My prayer request"></textarea><button class="btn" id="prs" style="margin-top:8px">Send on WhatsApp</button></div>`}
+function worship(){const s=svNow();if(s.when==='after')return `${mwCard()}${wsCard()}${slCard()}
+ <div class="card"><div class="lbl">Every Sunday · 09:00</div><h3 style="font-size:22px;margin-top:4px">Come and worship with us</h3><p style="margin:4px 0 12px">F.M. Gow Memorial AME Church<br>${esc(SV.addr)}</p><a class="btn" style="display:inline-block;text-decoration:none" href="${SV.map}" target="_blank" rel="noopener">Directions</a></div>
+ ${prCard()}`;return `${mwCard()}${wsCard()}${slCard()}
  <section class="hero hcw"><div class="hx">${s.when==='today'?'Today':esc(SV.day)}</div><h3>Holy<br><span>Communion</span></h3><p class="ht">Draw near with faith</p>
  <div class="hc"><span>${esc(SV.short)}</span><span>${SV.start}</span><span>${esc(SV.place)}</span></div>
  <p class="hv">${esc(SV.addr)}</p><p class="hh">Celebrant: ${esc(SV.host)}</p><p class="hs" id="svst">${esc(svStatus())}</p>
@@ -411,16 +420,16 @@ function worship(){const s=svNow();return `${mwCard()}${wsCard()}${slCard()}
  <p class="hbl">${esc(SV.bless)}</p></section>
  ${oosCard()}
  <div class="card"><h3>Prepare your heart</h3><p class="lbl" style="margin:0 0 8px">Before you come to the Table, take a quiet moment this week. Write what you want to bring before the Lord.</p><textarea class="field" id="tst" rows="3" placeholder="Lord, I bring to You…" aria-label="My preparation">${esc(svl.get('tst'))}</textarea><p class="lbl" style="margin:6px 0 0">Kept only on this phone.</p></div>
- <div class="card"><h3>A prayer request</h3><p class="lbl" style="margin:0 0 8px">Write your prayer request here and send it on WhatsApp to Moruti or your class leader.</p><textarea class="field" id="prq" rows="3" placeholder="Please pray for…" aria-label="My prayer request"></textarea><button class="btn" id="prs" style="margin-top:8px">Send on WhatsApp</button></div>`}
+ ${prCard()}`}
 function bindSvc(){
  const mwm=(t)=>window.open('https://wa.me/'+MWA+'?text='+encodeURIComponent(t),'_blank');
- const ma=$('#mwamen');if(ma)ma.onclick=()=>{svl.set('mw-'+MW.id,'1');mwm('Amen, Moruti 🙏\nGreater is He that is in me, than he that is in the world.\nThank you for Sunday.\n\n'+(me&&me.name?me.name:''));ma.className='btn';ma.textContent='Amen. Sent to Moruti'};
+ const ma=$('#mwamen');if(ma)ma.onclick=()=>{svl.set('mw-'+MW.id,'1');mwm(MW.amen+'\n\n'+(me&&me.name?me.name:''));ma.className='btn';ma.textContent='Amen. Sent to Moruti'};
  const ms=$('#mwsend');if(ms)ms.onclick=()=>{const v=$('#mwtx').value.trim();if(!v){$('#mwtx').focus();return}svl.set('mw-'+MW.id,'1');mwm(v+'\n\n'+(me&&me.name?me.name:''))};
  const iv=$('#inv');if(iv)iv.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('You are invited to the Lord’s Table.\n\n*Holy Communion Sunday*\nSunday 20 December at 09:00\n'+SV.addr+'\nCelebrant: '+SV.host+'\n\n“This do in remembrance of me.” 1 Corinthians 11:24\n\n'+SV.bless+'.\nF.M. Gow Memorial AME Church\n'+CH.url),'_blank');
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tab=b.dataset.go;app()});
  const t=$('#tst');if(t)t.oninput=()=>svl.set('tst',t.value);
  document.querySelectorAll('.circ').forEach(b=>b.onclick=()=>{svl.set('circle',b.dataset.circ);const y=$('#body').scrollTop;$('#body').innerHTML=worship();$('#body').scrollTop=y;bindSvc()});
- const p=$('#prs');if(p)p.onclick=()=>{const v=$('#prq').value.trim();if(!v){$('#prq').focus();return}window.open('https://wa.me/?text='+encodeURIComponent('Prayer request, '+SV.title+', '+SV.day+':\n'+v),'_blank')};
+ const p=$('#prs');if(p)p.onclick=()=>{const v=$('#prq').value.trim();if(!v){$('#prq').focus();return}window.open('https://wa.me/?text='+encodeURIComponent('Prayer request:\n'+v),'_blank')};
 }
 function svScreen(){$('#screen').innerHTML=`<header class="top"><div><small>${esc(CH.app)}</small><h2>Today's service</h2></div><button class="out" id="svb">Back</button></header><div class="kente"></div><div class="body" id="body">${worship()}</div>`;$('#svb').onclick=door;bindSvc()}
 setInterval(()=>{const e=$('#svst');if(e)e.textContent=svStatus();if(e&&tab==='worship'&&me&&!$('#tst:focus')&&!$('#prq:focus')){const y=$('#body').scrollTop,v=$('#prq').value;$('#body').innerHTML=worship();$('#prq').value=v;$('#body').scrollTop=y;bindSvc()}},60000);
@@ -615,7 +624,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612170020';
+const BUILD='202612221800';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
