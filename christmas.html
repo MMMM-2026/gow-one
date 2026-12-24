@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emmanuel, God With Us · Christmas Day at F.M. Gow Memorial</title>
+<meta name="description" content="Christmas Day worship on Zoom. Friday 25 December 2026 at 09:00.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#041a14">
+<meta property="og:title" content="Emmanuel, God With Us">
+<meta property="og:description" content="Christmas Day worship on Zoom with F.M. Gow Memorial AME Church. Friday 25 December at 09:00.">
+<meta property="og:image" content="https://mmmm-2026.github.io/gow-one/christmas-share.jpg">
+<meta property="og:url" content="https://mmmm-2026.github.io/gow-one/christmas.html">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Marcellus;src:url(fonts/marcellus-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:400;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--night:#041a14;--green:#1f6b45;--deep:#0b3325;--gold:#f3cf73;--gilt:#8a5f0c;--ivory:#fffaf0;--ink:#20281f;--soft:#5b6558}
+*,*::before{box-sizing:border-box}*{min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.12;text-wrap:balance}
+button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffd76a;outline-offset:3px}
+.dawn :focus-visible{outline-color:var(--green)}
+/* the night */
+.night{position:relative;min-height:max(100svh,700px);overflow:hidden;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;
+ background:linear-gradient(#020e0c 0,#04201a 34%,#0c4030 58%,#4d6a3a 74%,#c98d35 88%,#f4c566 100%)}
+.night canvas{position:absolute;inset:0;width:100%;height:100%}
+.town{position:absolute;left:50%;bottom:-1px;width:clamp(620px,100%,720px);transform:translateX(-50%);display:block}.hills{position:absolute;left:0;bottom:-1px;width:100%;height:240px}
+.back{position:absolute;z-index:3;left:16px;top:16px;color:#f6efdc;text-decoration:none;font-size:15px;padding:10px 4px}
+.say{position:relative;z-index:2;width:100%;max-width:640px;padding:calc(min(26svh,230px)) 20px 235px;margin:0 auto}
+.day{font-size:16px;font-weight:600;color:#f7e6b5;margin:0;text-shadow:0 0 6px #04201a,0 0 14px #04201a}
+h1{font-size:clamp(56px,17.6vw,116px);line-height:1;margin:8px 0 2px;letter-spacing:-.01em;color:#ffe9b0;background:linear-gradient(100deg,#e9b94c 0,#fff3cf 38%,#fffdf4 50%,#fff0c2 62%,#e3ae3d 100%) 50%/220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px rgba(255,214,120,.42))}
+.gwu{font:400 clamp(26px,7.6vw,46px)/1.15 Marcellus,Georgia,serif;margin:0 0 16px;color:#fff}
+.when{margin:0 0 18px;color:#f3f0e2}
+.join{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;margin:0 auto;min-height:60px;padding:12px 24px;border-radius:999px;background:linear-gradient(#ffe7a3,#e9b84a);color:#2a1c02;font-weight:600;font-size:20px;text-decoration:none;border:0;box-shadow:0 0 0 1px #fff3cc inset,0 8px 40px rgba(255,205,100,.45)}
+.join svg{width:26px;height:26px;flex:none}
+.join:active{transform:translateY(1px)}
+.count{margin:16px 0 0;font-variant-numeric:tabular-nums;color:#fff;min-height:27px;text-shadow:0 1px 8px #04201a}
+@media (min-width:640px){.say{padding-bottom:300px}}
+/* arrival */
+@media (prefers-reduced-motion:no-preference){
+ .say>*{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}.say>:nth-child(1){animation-delay:.9s}.say>:nth-child(2){animation:rise 1.4s 1.1s cubic-bezier(.2,.7,.2,1) both,sheen 9s 2.6s ease-in-out infinite}.say>:nth-child(3){animation-delay:1.5s}.say>:nth-child(4){animation-delay:1.8s}.say>:nth-child(5){animation-delay:2s}.say>:nth-child(6){animation-delay:2.2s}
+ .w{animation:lamp .7s both}.fl{animation:flick 2.6s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes sheen{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes lamp{from{opacity:.05}60%{opacity:1}75%{opacity:.6}}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(-1deg)}30%{transform:scale(.94,1.06) rotate(1.4deg)}60%{transform:scale(1.04,.96) rotate(-1.6deg)}}
+/* the morning */
+.dawn{background:linear-gradient(#fbdc97 0,#fff0cb 150px,var(--ivory) 420px)}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+.verse{padding:58px 0 54px;text-align:center}
+.verse q{display:block;font:400 clamp(25px,6.6vw,35px)/1.34 Marcellus,Georgia,serif;quotes:"“" "”";text-wrap:balance}
+.verse cite{display:block;margin-top:14px;font-style:normal;color:var(--gilt);font-weight:600}
+h2{font-size:clamp(31px,8vw,42px)}
+.lead{color:var(--soft);margin:8px 0 26px}
+/* order of service: a thread of light */
+.oos{list-style:none;margin:0;padding:0;position:relative}
+.oos::before{content:"";position:absolute;left:73px;top:14px;bottom:26px;width:2px;background:linear-gradient(#e9b84a,#1f6b45)}
+.oos li{position:relative;display:grid;grid-template-columns:52px 1fr;gap:44px;padding:0 0 24px}
+.oos time{font-weight:600;color:var(--gilt);font-variant-numeric:tabular-nums;text-align:right;padding-top:2px}
+.oos b{display:block;font:400 22px/1.25 Marcellus,Georgia,serif}
+.oos span{color:var(--soft);display:block}
+.oos li::before{content:"";position:absolute;left:67px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--ivory);border:2px solid #d9a636}
+.oos li.done::before{background:#d9a636}
+.oos li.now::before{background:#ffd76a;box-shadow:0 0 0 6px rgba(255,215,106,.4),0 0 24px 8px rgba(243,190,70,.55)}
+.oos li.now b{color:var(--green)}.oos li.now b::after{content:"Now";font:600 14px Figtree,sans-serif;background:var(--green);color:#fff;border-radius:99px;padding:3px 10px;margin-left:10px;vertical-align:3px}
+/* candle */
+.cand{margin-top:40px;background:radial-gradient(90% 60% at 50% 34%,#14523c 0,#08291f 60%,#041a14 100%);color:#fff;text-align:center;padding:60px 0 64px;position:relative;overflow:hidden}
+.glow{position:absolute;left:50%;top:190px;width:760px;height:760px;margin:-380px;border-radius:50%;background:radial-gradient(circle,rgba(255,205,105,.62),rgba(255,180,70,.2) 34%,transparent 66%);opacity:0;transition:opacity 1.8s;pointer-events:none}
+.lit .glow{opacity:1}
+.cand svg{width:120px;height:210px;display:block;margin:0 auto 14px;position:relative;overflow:visible}
+.flame{opacity:0;transform:scale(.2);transform-origin:60px 78px;transition:opacity .5s,transform 1.1s cubic-bezier(.2,1.5,.4,1)}
+.lit .flame{opacity:1;transform:none}
+.cand .wrap>*{position:relative}
+.cand .lead{color:#d9e4d6}
+.cand label{display:block;text-align:left;font-weight:600;margin:0 auto 6px;max-width:340px}
+.cand input{display:block;width:100%;max-width:340px;margin:0 auto 14px;min-height:54px;border-radius:14px;border:1px solid #7da58f;background:#fffaf0;color:var(--ink);padding:10px 16px}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:52px;margin:12px auto 0;border-radius:999px;border:1.5px solid currentColor;background:none;color:inherit;text-decoration:none;font-weight:600;padding:8px 20px}
+.bless{font:400 27px/1.3 Marcellus,Georgia,serif;margin:0 0 20px;overflow-wrap:anywhere}
+/* zoom */
+.zoom{padding:60px 0 30px;text-align:center}
+.zoom .join{box-shadow:0 6px 22px rgba(170,120,20,.28)}
+.ids{display:grid;grid-template-columns:auto auto;justify-content:center;gap:4px 18px;margin:22px 0 8px;text-align:left}
+.ids dt{color:var(--soft)}.ids dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;user-select:all}
+.zoom .ghost{color:var(--green)}
+.tips{text-align:left;margin:34px 0 0;padding:0;list-style:none}
+.tips li{padding:14px 0;border-top:1px solid #eadcb9}.tips b{display:block}
+.tips a{color:var(--green);font-weight:600}
+footer{text-align:center;color:var(--soft);padding:34px 20px 54px}
+footer strong{display:block;font:400 23px/1.3 Marcellus,Georgia,serif;color:var(--ink);margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="night" id="night">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <svg class="hills" viewBox="0 0 620 230" preserveAspectRatio="none" aria-hidden="true"><path d="M0 158Q90 128 190 150T400 140T620 154V230H0z" fill="#22513a" opacity=".75"/><path d="M0 212H620V230H0z" fill="#05201a"/></svg>
+ <svg class="town" viewBox="0 0 620 230" aria-hidden="true" id="town"></svg>
+ <a class="back" href="./">‹ Gow One</a>
+ <div class="say">
+  <p class="day">Christmas Day Worship on Zoom</p>
+  <h1>Emmanuel</h1>
+  <p class="gwu">God With Us</p>
+  <p class="when">Friday 25 December 2026 at 09:00<br>F.M. Gow Memorial AME Church, Daveyton</p>
+  <a class="join" data-join href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h9a3 3 0 013 3v6a3 3 0 01-3 3H4a2 2 0 01-2-2V8a2 2 0 012-2zM17.500 10.200L22 7v10l-4.500-3.200z"/></svg><span>Join on Zoom</span></a>
+  <p class="count" id="count"></p>
+ </div>
+</header>
+<main class="dawn">
+ <div class="wrap">
+  <section class="verse"><q>The virgin will conceive and give birth to a son, and they will call him Immanuel (which means ‘God with us’).</q><cite>Matthew 1:23</cite></section>
+  <section><h2>Order of service</h2><p class="lead">Come in from 08:45 while the soft music plays.</p><ol class="oos" id="oos"></ol></section>
+ </div>
+ <section class="cand" id="cand"><div class="glow"></div><div class="wrap">
+  <svg viewBox="0 0 120 210" aria-hidden="true"><defs><linearGradient id="wx" x1="0" x2="1"><stop offset="0" stop-color="#d9c79c"/><stop offset=".4" stop-color="#fffaf0"/><stop offset="1" stop-color="#cdb684"/></linearGradient><radialGradient id="fm" cx=".5" cy=".72" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9d2e"/></radialGradient></defs>
+   <path d="M36 92q24-9 48 0v106q-24 9-48 0z" fill="url(#wx)"/><ellipse cx="60" cy="92" rx="24" ry="6" fill="#fff6df"/><path d="M80 94q3 30-2 46-4-8-3-44z" fill="#fffdf6"/><path d="M60 92V76" stroke="#3b2a18" stroke-width="3" stroke-linecap="round"/>
+   <g class="flame"><path class="fl" d="M60 6C70 28 80 42 77 58 75 72 68 80 60 80S45 72 43 58C40 42 50 28 60 6z" fill="url(#fm)"/></g></svg>
+  <div id="cbox"></div></div></section>
+ <div class="wrap">
+  <section class="zoom" id="zoom"><h2>Your place is ready</h2><p class="lead">One tap opens the service.</p>
+   <a class="join" data-join href="#"><span>Join on Zoom</span></a>
+   <dl class="ids"><dt>Meeting ID</dt><dd>816 7577 8984</dd><dt>Passcode</dt><dd>638923</dd></dl>
+   <button class="ghost" id="invite">Invite someone on WhatsApp</button>
+   <a class="ghost" id="cal" target="_blank" rel="noopener">Put it in my calendar</a>
+   <ul class="tips"><li><b>New to Zoom?</b>Install the Zoom app before the service, so that you are ready to come in.</li><li><b>Keep your microphone off</b>Turn it on only when you are asked to speak, so that everyone can hear.</li><li><b>No data?</b><a href="tel:+27214268190,,81675778984%23,,,,*638923%23">Phone in and listen</a>. Your network’s call rates apply.</li></ul>
+  </section>
+ </div>
+ <footer><strong>We are about God and nothing less or more.</strong>The Reverend Tebogo Rachel Thobane<br>F.M. Gow Memorial AME Church, Daveyton</footer>
+</main>
+<script>
+(()=>{const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ZOOM='https://us06web.zoom.us/j/81675778984?pwd=VE2VePC9r9bXYFkBXjygJsbZ8TaAh2.1',PAGE='https://mmmm-2026.github.io/gow-one/christmas.html';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const OOS=[['08:45','Soft music','As people start joining'],['09:00','Doxology'],['09:05','Call to Worship'],['09:10','Opening Hymn','Tech Team'],['09:15','Prayer','Lic. Tholakele Imogine Mashazi'],['09:20','Choral Response','Tech Team'],['09:25','Summary of the Decalogue'],['09:30','Scripture Reading and Word of Encouragement','The Reverend Tebogo Rachel Thobane'],['09:45','The Lord’s Prayer','Tech Team'],['09:50','Hymn: Joy to the World','Tech Team'],['10:00','Doxology and Benediction']];
+const at=t=>Date.parse('2026-12-25T'+t+':00+02:00'),START=at('09:00'),OPEN=at('08:45'),END=at('10:15');
+document.querySelectorAll('[data-join]').forEach(a=>{a.href=ZOOM;a.target='_blank';a.rel='noopener'});
+$('#oos').innerHTML=OOS.map(([t,a,b])=>`<li><time>${t}</time><div><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:''}</div></li>`).join('');
+function tick(){const n=Date.now(),c=$('#count');let i=-1;OOS.forEach((x,k)=>{if(at(x[0])<=n)i=k});
+ [...$('#oos').children].forEach((l,k)=>{l.className=n>=END||k<i?'done':k===i?'now':''});
+ if(n>=END)c.textContent='Thank you for worshipping with us. God is with you.';
+ else if(n>=START)c.textContent='Worship is on now. Come in.';
+ else if(n>=OPEN)c.textContent='The doors are open. Come in.';
+ else{const s=Math.floor((START-n)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);c.textContent='We begin in '+(d?d+(d>1?' days ':' day '):'')+(h?h+(h>1?' hours ':' hour '):'')+(h||d||m?m+' min ':'')+(!d&&!h?s%60+' sec':'')}}
+tick();setInterval(tick,1000);
+/* town: F.M. Gow Memorial among the homes of Daveyton */
+(()=>{let o='',k=0;const w=(x,y,a,b)=>`<rect class="w" style="animation-delay:${(1.6+(k++*.37)%2.6).toFixed(2)}s" x="${x}" y="${y}" width="${a}" height="${b}" fill="#ffd877"/>`;
+ const house=(x,y,a,h,r,c)=>`<path d="M${x-5} ${y}L${x+a*.24} ${y-r}H${x+a*.76}L${x+a+5} ${y}z" fill="#061f18"/><rect x="${x}" y="${y}" width="${a}" height="${h}" fill="${c}"/>`+w(x+a*.16,y+9,a*.2,10)+w(x+a*.62,y+9,a*.2,10);
+ 
+ [[8,172,48,40,15],[66,166,44,50,14],[120,174,50,40,15],[448,170,48,46,15],[506,176,46,40,14],[560,168,52,46,16]].forEach(([x,y,a,h,r])=>o+=house(x,y,a,h,r,'#0a2a20'));
+ /* church */
+ o+='<path d="M292 142L352 104H420L440 142z" fill="#3b1a10"/><rect x="296" y="142" width="138" height="70" fill="#6b2f1b"/><path d="M296 150h138M296 160h138M296 170h138M296 180h138M296 190h138" stroke="#8a4329" stroke-width=".8" opacity=".6"/>';
+ for(const x of [310,342,374,406])o+=w(x,158,14,28).replace('/>',' rx="7"/>');
+ o+='<path d="M206 92L250 44L294 92z" fill="#42200f"/><path d="M250 47V20M241 29H259" stroke="#ffe7a3" stroke-width="3.4" stroke-linecap="round"/><rect x="212" y="92" width="76" height="122" fill="#7a3720"/><path d="M212 102h76M212 112h76M212 122h76M212 132h76M212 142h76M212 152h76M212 162h76M212 172h76" stroke="#95492c" stroke-width=".8" opacity=".7"/><path class="w" style="animation-delay:1.3s" d="M247 104h6v14h11v6h-11v28h-6v-28h-11v-6h11z" fill="#ffe9a8"/><path class="w" style="animation-delay:2.4s" d="M235 214v-26a15 15 0 0130 0v26z" fill="#ffd877"/><path d="M250 173v41" stroke="#6b2f1b" stroke-width="2"/>';
+ o+='<path d="M0 212Q150 202 310 208T620 212V230H0z" fill="#05201a"/>';
+ [[180,.9],[196,.7],[302,.8],[318,1],[336,.75],[166,.7]].forEach(([x,s])=>o+=`<g transform="translate(${x} 214) scale(${s})"><circle cy="-17" r="4" fill="#020f0c"/><path d="M-6 2Q-6-13 0-13T6 2z" fill="#020f0c"/><circle cx="6" cy="-10" r="2.200" fill="#ffe28a"/><circle cx="6" cy="-10" r="6" fill="#ffc85a" opacity=".3"/></g>`);
+ $('#town').innerHTML=o})();
+/* sky */
+(()=>{const c=$('#sky'),g=c.getContext('2d'),box=$('#night');let W,H,D,st=[],mo=[],spr,raf=0,t0=performance.now(),seen=true;
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function star(S){const k=document.createElement('canvas');k.width=k.height=S;const x=k.getContext('2d'),m=S/2;x.translate(m,m);x.globalCompositeOperation='lighter';
+  let r=x.createRadialGradient(0,0,0,0,0,m);r.addColorStop(0,'rgba(255,240,200,.95)');r.addColorStop(.07,'rgba(255,222,140,.55)');r.addColorStop(.28,'rgba(240,180,80,.16)');r.addColorStop(1,'rgba(240,170,60,0)');x.fillStyle=r;x.fillRect(-m,-m,S,S);
+  const sp=(a,l,w,o)=>{x.save();x.rotate(a);const q=x.createLinearGradient(0,0,l,0);q.addColorStop(0,`rgba(255,252,238,${o})`);q.addColorStop(.3,`rgba(255,226,150,${o*.6})`);q.addColorStop(1,'rgba(255,210,110,0)');x.fillStyle=q;x.beginPath();x.moveTo(0,-w);x.quadraticCurveTo(l*.18,-w*.2,l,0);x.quadraticCurveTo(l*.18,w*.2,0,w);x.fill();x.restore()};
+  for(let i=0;i<4;i++){sp(i*Math.PI/2,m*.98,S*.02,1);sp(i*Math.PI/2+Math.PI/4,m*.42,S*.012,.8)}
+  for(let i=0;i<16;i++)sp(i*Math.PI/8+.2,m*(i%2?.3:.24),S*.005,.45);
+  r=x.createRadialGradient(0,0,0,0,0,S*.035);r.addColorStop(0,'#fff');r.addColorStop(.6,'#fffbe8');r.addColorStop(1,'rgba(255,245,210,0)');x.fillStyle=r;x.beginPath();x.arc(0,0,S*.035,0,7);x.fill();return k}
+ function size(){D=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0);
+  st=Array.from({length:Math.min(230,Math.round(W*H/2600))},()=>({x:rnd(0,W),y:Math.pow(Math.random(),1.35)*H*.68,r:Math.random()<.1?rnd(1.1,1.8):rnd(.4,1),p:rnd(0,7),s:rnd(.4,1.5)}));
+  mo=Array.from({length:34},()=>({x:rnd(-1,1),y:Math.random(),r:rnd(.7,2.1),p:rnd(0,7),s:rnd(.018,.045)}));spr=star(Math.round(Math.min(W*1.25,680)*D))}
+ function draw(now){const t=calm?9:(now-t0)/1000,e=1-Math.pow(1-Math.min(1,t/2.4),3),sx=W/2,sy=Math.min(H*.145,120)+(1-e)*H*.3;g.clearRect(0,0,W,H);
+  for(const s of st){g.globalAlpha=(.45+.5*Math.sin(t*s.s+s.p))*(1-.5*s.y/(H*.68))+.12;g.fillStyle=s.p>5?'#ffe9bb':'#f3fbf5';g.beginPath();g.arc(s.x,s.y,s.r,0,7);g.fill()}
+  g.globalCompositeOperation='lighter';
+  /* the light that comes down on the church */
+  const by=H-60,bw=Math.min(W*.42,230),q=g.createLinearGradient(0,sy,0,by);q.addColorStop(0,'rgba(255,232,170,.34)');q.addColorStop(.45,'rgba(255,214,130,.1)');q.addColorStop(1,'rgba(255,205,110,.2)');g.globalAlpha=e*(.85+.15*Math.sin(t*.7));g.fillStyle=q;
+  for(const k of [1,.62,.3]){g.beginPath();g.moveTo(sx-1,sy);g.lineTo(sx-bw*k,by);g.lineTo(sx+bw*k,by);g.lineTo(sx+1,sy);g.fill();g.globalAlpha*=.7}
+  for(const m of mo){const y=(m.y+t*m.s)%1,x=sx+m.x*bw*y+Math.sin(t*.6+m.p)*8;g.globalAlpha=e*Math.sin(y*Math.PI)*(.55+.45*Math.sin(t*2+m.p));g.fillStyle='#ffe08a';g.beginPath();g.arc(x,sy+(by-sy)*y,m.r,0,7);g.fill()}
+  const S=spr.width/D*(.35+.65*e)*(1+.035*Math.sin(t*1.7));g.globalAlpha=e;g.drawImage(spr,sx-S/2,sy-S/2,S,S);
+  g.save();g.translate(sx,sy);g.rotate(t*.03+.39);g.globalAlpha=.3*e;g.drawImage(spr,-S*.32,-S*.32,S*.64,S*.64);g.restore();
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';raf=0;if(!calm&&seen&&!document.hidden)raf=requestAnimationFrame(draw)}
+ const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};size();go();let lw=W;addEventListener('resize',()=>{if(box.clientWidth!==lw||Math.abs(box.clientHeight-H)>90){size();lw=W;go()}});
+ new IntersectionObserver(x=>{seen=x[0].isIntersecting;if(seen)go()}).observe(box);document.addEventListener('visibilitychange',go)})();
+/* a candle for each home */
+const mem={get:()=>{try{return localStorage.getItem('gow-xmas-candle')||''}catch(e){return''}},set:v=>{try{localStorage.setItem('gow-xmas-candle',v)}catch(e){}}};
+function bell(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=A.createOscillator(),v=A.createGain(),t=A.currentTime+i*.16;o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.09,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(v).connect(A.destination);o.start(t);o.stop(t+3.1)});setTimeout(()=>A.close(),4500)}catch(e){}}
+const wa=t=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+const inv='*Emmanuel, God With Us*\nChristmas Day Worship on Zoom\n\nFriday 25 December 2026 at 09:00\nCome in from 08:45\n\nEverything you need is here:\n'+PAGE+'\n\nThe Reverend Tebogo Rachel Thobane\nF.M. Gow Memorial AME Church, Daveyton';
+function cand(){const n=mem.get(),b=$('#cbox');$('#cand').classList.toggle('lit',!!n);
+ if(n){b.innerHTML=`<h2>Your light is shining</h2><p class="bless" style="margin-top:14px">${esc(n)}, God is with you.</p><button class="join" id="cs">Share my light</button><button class="ghost" id="cn">Light it for another name</button>`;
+  $('#cs').onclick=()=>wa('🕯️ *'+n+'* lit a Christmas candle.\nEmmanuel, God is with us.\n\nLight yours, and worship with us on Zoom on Christmas Day at 09:00:\n'+PAGE);$('#cn').onclick=()=>{mem.set('');cand();$('#cnm').focus()}}
+ else{b.innerHTML='<h2>Light a candle in your home</h2><p class="lead">We will be in many homes tomorrow, and God is in every one of them.</p><form id="cf"><label for="cnm">Your name or your family’s name</label><input id="cnm" maxlength="40" autocomplete="name" required><button class="join">Light my candle</button></form>'.replace('tomorrow',Date.now()<at('00:00')?'on Christmas morning':'this morning');
+  $('#cf').onsubmit=e=>{e.preventDefault();const v=$('#cnm').value.trim();if(!v)return;mem.set(v);cand();bell()}}}
+cand();
+$('#invite').onclick=()=>wa(inv);
+$('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Christmas Day Worship, F.M. Gow Memorial')+'&dates=20261225T064500Z/20261225T081500Z&location='+encodeURIComponent('Zoom')+'&details='+encodeURIComponent('Join: '+ZOOM+'\nMeeting ID: 816 7577 8984\nPasscode: 638923');
+})();
+</script>
+</body>
+</html>

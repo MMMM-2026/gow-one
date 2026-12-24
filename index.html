@@ -23,6 +23,14 @@ h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;mar
 button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+.xmc{position:relative;overflow:hidden;text-align:center;color:#f6f3e4;border-radius:22px;padding:112px 20px 22px;margin:0 0 16px;background:linear-gradient(#03130f,#0a3a2a 62%,#4d6a3a 86%,#c98d35)}
+.xmc>*{position:relative}.xmc p{margin:0 0 14px;line-height:1.5}.xmc .xd{font-weight:600;color:#f7e6b5;margin:0}
+.xmc h3{font:400 clamp(44px,14vw,58px)/1.05 Marcellus,serif;color:#ffe3a0;margin:4px 0 0}.xmc .xg{font:400 24px/1.2 Marcellus,serif;color:#fff}
+.xmc .big{display:block;text-decoration:none;text-align:center}.xmc .xz{display:block;color:#fff;font-weight:600;padding:14px 0 2px;text-underline-offset:4px}
+.xst{position:absolute!important;left:50%;top:58px;width:0;height:0}.xst::before,.xst::after{content:"";position:absolute;left:-150px;top:-150px;width:300px;height:300px}
+.xst::before{background:radial-gradient(circle,#fff 0,#fff1c4 4%,rgba(255,215,125,.5) 10%,rgba(240,180,80,.16) 30%,transparent 62%)}
+.xst::after{background:radial-gradient(50% 1.6% at 50% 50%,#fffbe8,rgba(255,220,130,.75) 40%,transparent),radial-gradient(1.6% 50% at 50% 50%,#fffbe8,rgba(255,220,130,.75) 40%,transparent)}
+@media (prefers-reduced-motion:no-preference){.xst::before{animation:xsh 4s ease-in-out infinite}}@keyframes xsh{50%{transform:scale(1.14);opacity:.85}}
 .mwc{border:1px solid #e9cf7a;background:light-dark(#fffaf0,#2a2418)}
 .mwc .ek{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:light-dark(#8a6414,#e9cf7a);font-weight:700}
 .mwc h3{font:400 26px/1.15 Marcellus,serif;margin:6px 0 10px}
@@ -265,7 +273,7 @@ function door(){
  <img class="emb photo" src="${PHOTO}" width="200" height="200" alt="F.M. Gow Memorial AME Church, Daveyton">
  <h1>F.M. Gow Memorial</h1><div class="sub">African Methodist Episcopal Church · Daveyton</div>
  <blockquote>We are about God and nothing less or more.</blockquote>
- <button class="big" id="in">Come in</button>${svNow().when!=='after'?`<p style="margin:16px 0 0"><button class="svy" id="svd" style="cursor:pointer">${svNow().when==='today'?'Today':esc(SV.short)}: Holy Communion Sunday · ${SV.start}</button></p>`:''}<p style="margin:18px 0 0">${svy('Not on the roll yet? Complete the membership survey')}</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a class="svy" href="training.html">Board induction slides</a><a class="svy" href="help.html">How to use Gow One</a></p>${isApp()?'':'<button class="instd" data-inst="1"><img src="icon-192.png" alt=""><span><b>Put Gow One on my phone</b><small>One tap, with our church on the icon</small></span></button>'}</div></section><div class="pal" id="pal"></div><div class="demo" style="background:var(--d2);color:#e9cf7a">Prepared for The Reverend Tebogo Rachel Thobane<span id="ri"></span></div>`;
+ <button class="big" id="in">Come in</button>${xmOn()?`<p style="margin:16px 0 0"><a class="svy" style="border-color:#f3cf73;color:#ffe9b0" href="${XM.page}">★ Christmas Day on Zoom at 09:00</a></p>`:''}${svNow().when!=='after'?`<p style="margin:16px 0 0"><button class="svy" id="svd" style="cursor:pointer">${svNow().when==='today'?'Today':esc(SV.short)}: Holy Communion Sunday · ${SV.start}</button></p>`:''}<p style="margin:18px 0 0">${svy('Not on the roll yet? Complete the membership survey')}</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a class="svy" href="training.html">Board induction slides</a><a class="svy" href="help.html">How to use Gow One</a></p>${isApp()?'':'<button class="instd" data-inst="1"><img src="icon-192.png" alt=""><span><b>Put Gow One on my phone</b><small>One tap, with our church on the icon</small></span></button>'}</div></section><div class="pal" id="pal"></div><div class="demo" style="background:var(--d2);color:#e9cf7a">Prepared for The Reverend Tebogo Rachel Thobane<span id="ri"></span></div>`;
  $('#in').onclick=signin;if($('#svd'))$('#svd').onclick=svScreen;setPal(pal);getRoll().then(r=>{const e=$('#ri');if(e)e.textContent=' · roll updated '+fmt(r.updated)}).catch(()=>{});
 }
 /* ---- The real roll: from the membership survey ---- */
@@ -396,7 +404,11 @@ const MWA='27731567117';
 const hm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
 function svNow(){const t=new Date(),d=todayISO(),n=t.getHours()*60+t.getMinutes();if(d<SV.date)return{when:'before'};if(d>SV.date)return{when:'after'};let i=-1;(SV.items||[]).forEach((x,k)=>{if(hm(x[0])<=n)i=k});return{when:'today',i,n}}
 function svStatus(){const s=svNow();if(s.when==='after')return 'This service has ended. Thank you for coming.';if(s.when==='before')return 'Coming up on '+SV.day;if(s.i<0){if(!SV.items.length)return s.n<hm(SV.start)?'Today at '+SV.start:'Worship is on now';const m=hm(SV.items[0][0])-s.n;return 'Starts at '+SV.start+' · set up begins in '+(m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min'}return 'Now: '+SV.items[s.i][1]}
-function svCard(){return mwCard()+wsCard()+slCard()+svCard1()+helpCard()}
+/* Christmas Day on Zoom: shows until the end of 25 December */
+const XM={until:'2026-12-25',page:(location.pathname.includes('/new/')?'../':'')+'christmas.html',zoom:'https://us06web.zoom.us/j/81675778984?pwd=VE2VePC9r9bXYFkBXjygJsbZ8TaAh2.1'};
+const xmOn=()=>todayISO()<=XM.until;
+function xmCard(){if(!xmOn())return '';const td=todayISO()===XM.until;return `<section class="xmc"><i class="xst" aria-hidden="true"></i><p class="xd">${td?'Today':'Friday 25 December'} at 09:00</p><h3>Emmanuel</h3><p class="xg">God With Us</p><p>We worship together on Zoom.<br>Come in from 08:45.</p><a class="big" href="${XM.page}">Open the Christmas service</a><a class="xz" href="${XM.zoom}" target="_blank" rel="noopener">Join on Zoom</a></section>`}
+function svCard(){return xmCard()+mwCard()+wsCard()+slCard()+svCard1()+helpCard()}
 function svCard1(){const s=svNow();if(s.when==='after')return '';return `<div class="card svh"><div class="lbl">${s.when==='today'?'Today':esc(SV.day)}</div><h3 style="font-size:22px;margin-top:4px">${esc(SV.title)}</h3><p style="margin:4px 0 8px">${esc(SV.theme)} · ${esc(SV.attire)}<br>${esc(SV.addr)} at ${SV.start}</p><p class="tag">${esc(svStatus())}</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-go="worship">${(SV.items.length||OOS.length)?'Order of service':'See more'}</button><a class="ghost" href="${SV.map}" target="_blank" rel="noopener">Directions</a></p></div>`}
 const svl={get:k=>{try{return localStorage.getItem('gow-sv-'+k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem('gow-sv-'+k,v)}catch(e){}}};
 function wsOn(){return todayISO()<=WS.date}
@@ -409,7 +421,7 @@ function mwCard(){if(!mwOn())return '';const said=svl.get('mw-'+MW.id);return `<
  <div class="mwa"><button class="${said?'btn':'big'}" id="mwamen">${said?'Amen. Sent to Moruti':'Amen, thank you Moruti'}</button></div>
  <label class="ul" style="margin-top:10px"><span>Or write to Moruti in your own words</span></label><textarea class="field" id="mwtx" rows="2" placeholder="Thank you, Moruti…" aria-label="My message to Moruti"></textarea><button class="btn" id="mwsend" style="margin-top:8px">Send to Moruti on WhatsApp</button></div>`}
 function prCard(){return `<div class="card"><h3>A prayer request</h3><p class="lbl" style="margin:0 0 8px">Write your prayer request here and send it on WhatsApp to Moruti or your class leader.</p><textarea class="field" id="prq" rows="3" placeholder="Please pray for…" aria-label="My prayer request"></textarea><button class="btn" id="prs" style="margin-top:8px">Send on WhatsApp</button></div>`}
-function worship(){const s=svNow();if(s.when==='after')return `${mwCard()}${wsCard()}${slCard()}
+function worship(){const s=svNow();if(s.when==='after')return `${xmCard()}${mwCard()}${wsCard()}${slCard()}
  <div class="card"><div class="lbl">Every Sunday · 09:00</div><h3 style="font-size:22px;margin-top:4px">Come and worship with us</h3><p style="margin:4px 0 12px">F.M. Gow Memorial AME Church<br>${esc(SV.addr)}</p><a class="btn" style="display:inline-block;text-decoration:none" href="${SV.map}" target="_blank" rel="noopener">Directions</a></div>
  ${prCard()}`;return `${mwCard()}${wsCard()}${slCard()}
  <section class="hero hcw"><div class="hx">${s.when==='today'?'Today':esc(SV.day)}</div><h3>Holy<br><span>Communion</span></h3><p class="ht">Draw near with faith</p>
@@ -464,6 +476,7 @@ document.addEventListener('keydown',e=>{if(!$('.launch'))return;if(e.key==='Arro
 const CAL=[
  {d:'2026-12-13',t:'Casual Day',k:'env',n:'Casual Wear Sunday, Outdoor Worship Experience and Braai, Marivate Park, 09:00'},
  {d:'2026-12-19',t:'Steward and Trustee Board Induction Workshop',k:'church',n:'10:00 at the church, 10826 Letwaba Street, Daveyton. Host: BOCE Director Bro. Johannes Reginald Mabogoane'},
+ {d:'2026-12-25',t:'Christmas Day',k:'church',n:'Emmanuel, God With Us. Christmas Day worship on Zoom, 09:00. Come in from 08:45'},
  {d:'2026-12-20',t:'Holy Communion',k:'church',n:'Holy Communion Sunday with The Reverend Tebogo Rachel Thobane, 09:00'},
  {d:'2027-01-10',t:'Covenant Offering',k:'env',n:'Bring your covenant envelope'},
  {d:'2027-01-16',t:'Church Conference',k:'church',n:'Appointments, nominations and elections for 2027'},
@@ -642,7 +655,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612240627';
+const BUILD='202612241815';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
