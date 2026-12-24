@@ -559,8 +559,13 @@ function bindUpd(){const u=$('#upd');if(u)u.onclick=()=>{$('#body').innerHTML=up
 
 /* ---- Daily devotion from Moruti ---- */
 let DEV=null,devI=0,devBig=false;
-async function getDev(){if(DEV)return DEV;let a=[];try{const r=await fetch('devotions.json?t='+Date.now(),{cache:'no-store'});a=await r.json()}catch(e){}const b=await apiDev(),m={};[...a,...b].map(fixRef).forEach(x=>m[x.d]={...x,decl:/^[·\s]*$/.test(x.decl||'')?'':String(x.decl).trim()});DEV=Object.values(m).sort((x,y)=>y.d.localeCompare(x.d));return DEV}
-getDev().then(()=>{if(me&&(tab==='home'||tab==='dev'))app()});
+let devBusy=null,devMiss=false,devAt=0;
+/* Always finishes: what this phone already has opens first, a slow line stops after 15 seconds, and the last good copy is kept */
+function devMerge(l){const m={};l.map(fixRef).forEach(x=>m[x.d]={...x,decl:/^[·\s]*$/.test(x.decl||'')?'':String(x.decl).trim()});return Object.values(m).sort((x,y)=>y.d.localeCompare(x.d))}
+async function devLoad(){let a=[];try{a=await timed('devotions.json?t='+Date.now(),{cache:'no-store'})}catch(e){}let b=await apiDev();devMiss=!b;if(b)dvl.set('cache',JSON.stringify(b));else{try{b=JSON.parse(dvl.get('cache')||'[]')}catch(e){b=[]}}devAt=Date.now();return DEV=devMerge([...a,...b])}
+function timed(u,o){const c=new AbortController(),k=setTimeout(()=>c.abort(),15000);return fetch(u,{...o,signal:c.signal}).then(r=>r.json()).finally(()=>clearTimeout(k))}
+function getDev(again){if(DEV&&!again)return Promise.resolve(DEV);if(devBusy&&!again)return devBusy;const p=devLoad().catch(()=>{devMiss=true;return DEV=DEV||[]}).finally(()=>{if(devBusy===p)devBusy=null});return devBusy=p}
+function devFresh(){const was=JSON.stringify(DEV)+devMiss;return getDev(true).then(()=>{if(me&&(tab==='home'||tab==='dev')&&JSON.stringify(DEV)+devMiss!==was)app()})}
 const paras=t=>esc(t).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
 const dvl={get:k=>{try{return localStorage.getItem('gow-dev-'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('gow-dev-'+k,v)}catch(e){}}};
 const devOpen=x=>{const t=new Date(),[y,m,d]=x.d.split('-').map(Number);return t>=new Date(y,m-1,d,5,0)};
@@ -568,8 +573,9 @@ const devList=()=>(DEV||[]).filter(devOpen);
 function devToday(){return devList()[0]||null}
 function devCard(){const v=devToday();if(!v)return '';return `<button class="dvc" data-go="dev"><span class="hx">${v.d===todayISO()?'Today':esc(fmt(v.d))} · Daily devotion</span><b>${esc(devLead(v))}</b><span>${esc(v.ref)} · from Moruti</span></button>`}
 function devShare(v){return `*Daily Devotion · ${fmt(v.d)}*\n\n*Scripture: ${v.ref}*\n${v.scripture}\n\n*Word of Encouragement*\n${v.word}\n\n*Let Us Pray*\n${v.prayer}${v.decl?`\n\n*Declaration for Today*\n${v.decl}`:''}\n\nThe Reverend Tebogo Rachel Thobane\nF.M. Gow Memorial AME Church\nRead it in Gow One: ${CH.url}`}
-function devTab(){if(!DEV)return '<div class="card"><p class="lbl">Opening the devotion…</p></div>';const L=devList();if(!L.length){const nx=DEV[DEV.length-1];return `<div class="dvc" style="cursor:default"><span class="hx">Daily devotion</span><b>${nx?'Moruti\'s devotion opens '+(daysTo(nx.d)===0?'today':daysTo(nx.d)===1?'tomorrow':esc(fmt(nx.d)))+' at 05:00.':'No devotion yet.'}</b><span>Come back in the morning.</span></div>`}
- const v=L[devI]||L[0],said=dvl.get('amen-'+v.d),days=L.filter(x=>dvl.get('amen-'+x.d)).length;return `
+const devRetry=()=>devMiss?'<div class="card"><p class="lbl" style="margin:0 0 10px">The newest devotion could not be reached. Check your connection.</p><button class="ghost" id="dretry" style="width:100%">Try again</button></div>':'';
+function devTab(){if(!DEV){if(!devBusy)devFresh();return '<div class="card"><p class="lbl">Opening the devotion…</p></div>'}const L=devList();if(!L.length){if(devMiss)return devRetry();const nx=DEV[DEV.length-1];return `<div class="dvc" style="cursor:default"><span class="hx">Daily devotion</span><b>${nx?'Moruti\'s devotion opens '+(daysTo(nx.d)===0?'today':daysTo(nx.d)===1?'tomorrow':esc(fmt(nx.d)))+' at 05:00.':'No devotion yet.'}</b><span>Come back in the morning.</span></div>`}
+ const v=L[devI]||L[0],said=dvl.get('amen-'+v.d),days=L.filter(x=>dvl.get('amen-'+x.d)).length;return `${devRetry()}
  <div class="dev ${devBig?'big':''}"><div class="dvh"><div class="hx">${v.d===todayISO()?'Today':''} ${esc(fmt(v.d))}</div><h3>Daily Devotion</h3><p>The Reverend Tebogo Rachel Thobane</p></div>
  <div class="dvs"><span class="ek">Scripture</span><b>${esc(v.ref)}</b><blockquote>${esc(v.scripture)}</blockquote><a class="lnk2" target="_blank" rel="noopener" href="https://www.bible.com/search/bible?q=${encodeURIComponent(v.ref)}">Read the whole chapter</a></div>
  <div class="dvb"><span class="ek">Word of Encouragement</span>${paras(v.word)}</div>
@@ -580,6 +586,7 @@ function devTab(){if(!DEV)return '<div class="card"><p class="lbl">Opening the d
  ${L.length>1?`<div class="card"><h3>Earlier devotions</h3>${L.map((x,i)=>i===devI?'':`<button class="mrow" data-dev="${i}"><b>${esc(devLead(x))}</b><span class="lbl">${esc(fmt(x.d))} · ${esc(x.ref)}</span></button>`).join('')}</div>`:''}`}
 function bindDev(){document.querySelectorAll('[data-go="dev"]').forEach(b=>b.onclick=()=>{tab='dev';devI=0;app()});
  document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>{devI=+b.dataset.dev;$('#body').innerHTML=devTab();window.scrollTo(0,0);bindDev()});
+ const rt=$('#dretry');if(rt)rt.onclick=()=>{rt.disabled=true;rt.textContent='Trying…';devFresh().then(()=>{const b=$('#dretry');if(b){b.disabled=false;b.textContent='Try again'}})};
  const v=devList()[devI];if(!v||!$('#amen'))return;
  $('#amen').onclick=()=>{dvl.set('amen-'+v.d,'1');$('#body').innerHTML=devTab();bindDev()};
  $('#dbig').onclick=()=>{devBig=!devBig;$('#body').innerHTML=devTab();bindDev()};
@@ -588,12 +595,12 @@ function bindDev(){document.querySelectorAll('[data-go="dev"]').forEach(b=>b.onc
 
 /* ---- Moruti posts her own devotions ---- */
 const API='https://script.google.com/macros/s/AKfycbz47QLkqRQvZBFE_m788r1noZtgmnfKrZBsrZ70mr813cAR3R1iJjqiftyboYP7w_PEHw/exec';
-async function apiDev(){if(!API)return [];try{const r=await fetch(API+'?action=devotions&t='+Date.now());const j=await r.json();return j.ok?j.devotions:[]}catch(e){return []}}
+async function apiDev(){if(!API)return [];try{const j=await timed(API+'?action=devotions&t='+Date.now());return j.ok?j.devotions:null}catch(e){return null}}
 async function apiPost(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
 function tcRef(x){return x.replace(/[*"“”]/g,'').trim().toLowerCase().replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase())}
 /* Moruti may start with the date: it is skipped, and the reference is taken from the scripture line */
 const MONRE='(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)';
-const DATERE=new RegExp('^[\\s*]*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\\s*)?(?:\\d{4}-\\d\\d-\\d\\d(?:T[\\d:.]+Z?)?|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?'+MONRE+'\\b[,\\s]*(?:\\d{4})?|'+MONRE+'\\s+\\d{1,2}(?:st|nd|rd|th)?[,\\s]*(?:\\d{4})?)[\\s*.:]*$','i');
+const DATERE=new RegExp('^[\\s*]*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\\s*)?(?:\\d{4}-\\d\\d-\\d\\d(?:T[\\d:.]+Z?)?|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?'+MONRE+'\\b[,\\s]*(?:\\d{4})?|'+MONRE+'\\s+\\d{1,2}(?:st|nd|rd|th)?[,\\s]*(?:\\d{4})?)(?:\\s*[—–:-]\\s*[^\\d\\n]{1,40})?[\\s*.:]*$','i');
 const REFRE=/^[\s*"“]*((?:[1-3]\s*)?[A-Za-z]+(?:\s+[A-Za-z]+){0,2}\s+\d{1,3}(?::\d{1,3}(?:\s*[-–,]\s*\d{1,3}(?::\d{1,3})?)*)?)[*:.]*(?=\s|["“]|$)\s*/;
 function fixRef(v){if(!DATERE.test(String(v.ref||'')))return v;const m=String(v.scripture||'').match(REFRE);return m?{...v,ref:tcRef(m[1]).replace(/–/g,'-'),scripture:v.scripture.slice(m[0].length).trim()}:{...v,ref:''}}
 function parseDev2(t){const L=t.replace(/\r/g,'').split('\n');let i=0;const strip=x=>(x||'').replace(/^\[[^\]]*\]\s*[^:]*:\s*/,'');while(i<L.length&&(!L[i].trim()||DATERE.test(strip(L[i]))))i++;
@@ -616,7 +623,12 @@ function postCard(){const tm=new Date();tm.setDate(tm.getDate()+1);const d=new D
  <label class="ul"><span>Day</span><input class="field" type="date" id="pdd" value="${d}"></label><textarea class="field" id="ptx" rows="8" style="margin-top:8px" placeholder="Scripture: …"></textarea><div id="pvw"></div><button class="btn" id="pchk" style="margin-top:8px">Preview</button></div>`}
 function bindPost(){const c=$('#pchk');if(!c)return;c.onclick=()=>{const v=parseDev($('#ptx').value),ok=v.ref&&v.word;
  $('#pvw').innerHTML=`<div class="pv">${ok?'':'<p style="color:var(--warn)">I could not find the scripture reference and the message. Check that the reference is on the first line.</p>'}<p><b>${esc(v.ref||'No scripture reference')}</b></p><p class="lbl">${esc(v.scripture).slice(0,140)}…</p><p class="lbl">Word: ${esc(v.word).slice(0,90)}…</p><p class="lbl">Prayer: ${esc(v.prayer).slice(0,90)}…</p>${v.decl?`<p><b>Declaration:</b> ${esc(v.decl)}</p>`:''}${ok?`<button class="big" id="ppost" style="width:100%" ${API?'':'disabled'}>Post for ${esc(fmt($('#pdd').value))}</button>`:''}</div>`;
- const pp=$('#ppost');if(pp)pp.onclick=async()=>{pp.disabled=true;pp.textContent='Posting…';try{const j=await apiPost({action:'postDevotion',key:me.pass,devotion:{d:$('#pdd').value,...v,decl:v.decl||'·'}});if(j.ok){$('#pvw').innerHTML=`<p class="tag" style="margin-top:8px">Posted. It opens on ${esc(fmt($('#pdd').value))} at 05:00.</p>`;$('#ptx').value='';DEV=null}else{pp.disabled=false;pp.textContent='Try again';$('#pvw').insertAdjacentHTML('afterbegin',`<p style="color:var(--warn)">${esc(j.error||'Not posted')}</p>`)}}catch(e){pp.disabled=false;pp.textContent='Try again'}}}}
+ const pp=$('#ppost');if(pp)pp.onclick=async()=>{pp.disabled=true;pp.textContent='Posting…';try{const j=await apiPost({action:'postDevotion',key:me.pass,devotion:{d:$('#pdd').value,...v,decl:v.decl||'·'}});if(j.ok){$('#pvw').innerHTML=`<p class="tag" style="margin-top:8px">Posted. It opens on ${esc(fmt($('#pdd').value))} at 05:00.</p>`;$('#ptx').value='';getDev(true)}else{pp.disabled=false;pp.textContent='Try again';$('#pvw').insertAdjacentHTML('afterbegin',`<p style="color:var(--warn)">${esc(j.error||'Not posted')}</p>`)}}catch(e){pp.disabled=false;pp.textContent='Try again'}}}}
+
+/* Load now that everything above is ready, and look again when the app is reopened later */
+try{const c=JSON.parse(dvl.get('cache')||'[]');if(c.length)DEV=devMerge(c)}catch(e){}
+devFresh();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-devAt>6e5)devFresh()});
 
 /* ---- Profile photos ---- */
 let PH={};
@@ -630,7 +642,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612221950';
+const BUILD='202612240627';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
