@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
 .xmc>*{position:relative}.xmc p{margin:0 0 14px;line-height:1.5}.xmc .xd{font-weight:600;color:#f7e6b5;margin:0}
 .xmc h3{font:400 clamp(44px,14vw,58px)/1.05 Marcellus,serif;color:#ffe3a0;margin:4px 0 0}.xmc .xg{font:400 24px/1.2 Marcellus,serif;color:#fff}
 .xmc .big{display:block;text-decoration:none;text-align:center}.xmc .xz{display:block;color:#fff;font-weight:600;padding:14px 0 2px;text-underline-offset:4px}
-.sbc{background:radial-gradient(70% 60% at 50% 74px,#5b3f14,#0b1d15 70%,#03110d)}.sbc h3{font-size:clamp(36px,11vw,48px)!important;margin-bottom:10px!important}.sbf{position:absolute!important;left:50%;top:28px;width:26px;height:66px;margin-left:-13px;border-radius:50%/72% 72% 28% 28%;background:radial-gradient(circle at 50% 74%,#fff 0,#ffe88f 38%,#ff9a2e 100%);box-shadow:0 0 60px 24px rgba(255,176,70,.4)}
+.sbc{background:radial-gradient(75% 65% at 50% 74px,#3a7a3f,#125036 60%,#07301f)}.sbc h3{font-size:clamp(36px,11vw,48px)!important;margin-bottom:10px!important}.sbf{position:absolute!important;left:50%;top:28px;width:26px;height:66px;margin-left:-13px;border-radius:50%/72% 72% 28% 28%;background:radial-gradient(circle at 50% 74%,#fff 0,#ffe88f 38%,#ff9a2e 100%);box-shadow:0 0 60px 24px rgba(255,176,70,.4)}
 .xst{position:absolute!important;left:50%;top:58px;width:0;height:0}.xst::before,.xst::after{content:"";position:absolute;left:-150px;top:-150px;width:300px;height:300px}
 .xst::before{background:radial-gradient(circle,#fff 0,#fff1c4 4%,rgba(255,215,125,.5) 10%,rgba(240,180,80,.16) 30%,transparent 62%)}
 .xst::after{background:radial-gradient(50% 1.6% at 50% 50%,#fffbe8,rgba(255,220,130,.75) 40%,transparent),radial-gradient(1.6% 50% at 50% 50%,#fffbe8,rgba(255,220,130,.75) 40%,transparent)}
@@ -662,7 +662,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612261500';
+const BUILD='202612261530';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
