@@ -103,7 +103,7 @@ form .b{max-width:none}
 .oos li::before{content:"";position:absolute;left:67px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--ivory);border:2px solid #d9a636}
 .oos li.done::before{background:#d9a636}.oos li.now::before{background:#ffd76a;box-shadow:0 0 0 6px rgba(255,215,106,.45)}.oos li.now b{color:var(--green)}
 .day .g{color:var(--green)}
-.ids{text-align:center;margin:16px 0 0}
+.ids{text-align:center;margin:14px 0 0}.ids a{color:var(--green);font-weight:600}
 footer{text-align:center;background:#03110d;color:#cfdccf;padding:52px 20px 56px}
 footer strong{display:block;font:400 24px/1.3 Marcellus,Georgia,serif;color:#ffe9b8;margin-bottom:10px;text-wrap:balance}
 .bw{margin-top:40px;font-size:15px}.bw svg{width:62px;height:62px;display:block;margin:0 auto 8px}.bw b{font:400 19px Marcellus,Georgia,serif;color:#fff;display:block}
@@ -162,8 +162,7 @@ footer strong{display:block;font:400 24px/1.3 Marcellus,Georgia,serif;color:#ffe
 </footer>
 <script>
 {
-/* Put the Zoom link for 27 December here. While it is empty, the page shows no Join button. */
-const ZOOM='',ZID='',ZPASS='';
+const ZOOM='https://us06web.zoom.us/j/82998253769?pwd=WCmmFUB1L9Anj5iUUaEp7P3vINnZBv.1',ZID='829 9825 3769',ZPASS='811466';
 /* The web address of the Still Burning names sheet goes here. While it is empty, names stay on each phone and there is no wall. */
 const WALL='',DEMO=false;
 const PAGE='https://mmmm-2026.github.io/gow-one/2027.html',MOR='27731567117';
@@ -335,8 +334,8 @@ wall();push();setInterval(()=>{if(!document.hidden)pull()},30000);
 /* ---------- Sunday ---------- */
 const OOS=[['08:45','Soft Music','As people start joining'],['09:00','Doxology and Call to Worship'],['09:05','Thanksgiving Hymn','Tech Team'],['09:10','Invocation'],['09:15','Hymn of Praise','Tech Team'],['09:20','Summary of the Decalogue'],['09:25','Te Deum'],['09:30','Scripture Reading and Word of Encouragement','The Reverend Tebogo Rachel Thobane'],['09:45','The Lord’s Prayer','Tech Team'],['09:50','Hymn: O Mohau Wa Modimo','Tech Team'],['10:00','Doxology and Benediction']];
 $('#oos').append(...OOS.map(([t,a,b])=>el('li',{},el('time',{textContent:t}),el('div',{},el('b',{textContent:a}),...(b?[el('span',{textContent:b})]:[])))));
-if(ZOOM)$('#zoom').append(el('a',{className:'b',textContent:'Join on Zoom',href:ZOOM,target:'_blank',rel:'noopener'}),el('p',{className:'ids',textContent:'Meeting ID '+ZID+' · Passcode '+ZPASS}));else $('#zoom').append(el('p',{className:'ids',textContent:'The Zoom link will come from Moruti on WhatsApp.'}));
-$('#inv').href=wa('🕯️ *Still Burning*\n\nThe candle of 2026 is almost finished. The fire is not.\n\nWorship with us on the last Sunday of the year, on Zoom.\nSunday 27 December 2026 at 09:00\nCome in from 08:45\n\n*He Who Began A Good Work Will Finish It*\nPhilippians 1:6\n\nHold the flame:\n'+PAGE+'\n\nThe Reverend Tebogo Rachel Thobane\nF.M. Gow Memorial AME Church, Daveyton');
+if(ZOOM)$('#zoom').append(el('a',{className:'b',textContent:'Join on Zoom',href:ZOOM,target:'_blank',rel:'noopener'}),el('p',{className:'ids',textContent:'Meeting ID '+ZID+' · Passcode '+ZPASS}),el('p',{className:'ids'},'No data? ',el('a',{href:'tel:+27875517702,,82998253769%23,,,,*811466%23',textContent:'Phone in on 087 551 7702'}),'. Call rates apply.'));else $('#zoom').append(el('p',{className:'ids',textContent:'The Zoom link will come from Moruti on WhatsApp.'}));
+$('#inv').href=wa('🕯️ *Still Burning*\n\nThe candle of 2026 is almost finished. The fire is not.\n\nWorship with us on the last Sunday of the year, on Zoom.\nSunday 27 December 2026 at 09:00\nCome in from 08:45\n\nJoin on Zoom:\n'+ZOOM+'\nMeeting ID: '+ZID+'\nPasscode: '+ZPASS+'\n\n*He Who Began A Good Work Will Finish It*\nPhilippians 1:6\n\nHold the flame:\n'+PAGE+'\n\nThe Reverend Tebogo Rachel Thobane\nF.M. Gow Memorial AME Church, Daveyton');
 function sunday(){const n=Date.now(),e=at('2026-12-27T10:30:00');$('#sunday').hidden=n>e||peek;let i=-1;OOS.forEach((x,k)=>{if(at('2026-12-27T'+x[0]+':00')<=n)i=k});[...$('#oos').children].forEach((l,k)=>l.className=k<i?'done':k===i?'now':'')}
 sunday();people();
 let crossed=is27();setInterval(()=>{hero();sunday();if(!crossed&&is27()){crossed=true;if(!busy)cross(false)}},1000);
