@@ -126,5 +126,7 @@
     const box = roll.m[await handle(roll.salt, ph, dob)]; if (!box) return null;
     try { const k = await keyFrom(ph + '|' + dob, unb64(roll.salt), ITER_MEMBER); const o = await unlock(box, k); return o.member; } catch (e) { return null; }
   }
-  root.RollKit = { parse, build, openPastor, openMember, phone, ymd, GIFTS, handle };
+  /* The pastor's private notes (appointments room), locked with the same pastor's key */
+  async function safe(pass, saltB64) { const k = await keyFrom(normPass(pass), unb64(saltB64), ITER_PASTOR); return { lock: o => lock(o, k), unlock: b => unlock(b, k) }; }
+  root.RollKit = { parse, build, openPastor, openMember, phone, ymd, GIFTS, handle, safe };
 })(typeof window !== 'undefined' ? window : globalThis);

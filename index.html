@@ -54,6 +54,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
 .hq{margin:14px 0 0;padding:12px 14px;border-left:0;border-radius:14px;background:#fff;border:1px solid #efe0b8;font:italic 600 17px/1.4 Marcellus,serif;color:#3a3224}
 .hq cite{display:block;margin-top:6px;font:700 12px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#9c6b1e}
 .oosl{margin:0;padding:0;list-style:none;counter-reset:o}.oosl li{counter-increment:o;display:flex;flex-direction:column;padding:10px 0 10px 40px;border-top:1px solid rgba(0,0,0,.08);position:relative}.oosl li:first-child{border-top:0}.oosl li:before{content:counter(o);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--wine,#1f6b45);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}.oosl b{font-size:17px}.oosl span{font-size:15px;opacity:.8}
+.bwm{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;text-align:left;font:600 15px/1.35 Marcellus,serif;letter-spacing:.04em}.bwm img{display:block}.seal>svg{flex:0 0 96px;width:96px;height:96px}
 </style>
 </head>
 <body>
@@ -95,7 +96,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
   </ul>
   <p>Later rooms: board meetings and minutes, prayer ministry, care cards, induction for new officers, requisitions, and plans with monthly reports.</p>
   <div class="seal">
-    <svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="var(--wine)"/><circle cx="30" cy="30" r="23" fill="none" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="2 3"/><text x="30" y="37" text-anchor="middle" font-family="Marcellus,serif" font-size="20" fill="#c9a227">BW</text></svg>
+    <svg width="118" height="118" viewBox="0 0 400 400" role="img" aria-label="Bezalel Works seal"><defs><path id="sealRim" d="M200,30 a170,170 0 1,1 -0.01,0"/></defs><circle cx="200" cy="200" r="192" fill="#120F17" stroke="#D9A93B" stroke-width="3"/><circle cx="200" cy="200" r="150" fill="none" stroke="#D9A93B" stroke-width="1.5"/><circle cx="200" cy="200" r="184" fill="none" stroke="#D9A93B" stroke-width=".8" stroke-dasharray="2 5"/><text font-family="Figtree,sans-serif" font-weight="600" font-size="15" fill="#D9A93B" letter-spacing="3"><textPath href="#sealRim" textLength="1040" lengthAdjust="spacing">CALLED BY NAME · FILLED WITH THE SPIRIT · GIVEN TO TEACH · EXODUS 31:2, 3 AND 35:34 ·</textPath></text><g transform="translate(100,92)" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M78 36V164M70 36H118C142 36 152 52 152 68C152 86 140 98 118 98H78M78 98H124C150 98 160 114 160 131C160 150 146 164 122 164H70" stroke="#D9A93B" stroke-width="16" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M115 50C122 60 126 66 123 74C121 80 118 83 115 83C112 83 109 80 107 74C104 66 108 60 115 50Z" fill="#E2603A"/><path d="M115 66C118 71 119 74 118 77C117 79 116 80 115 80C114 80 113 79 112 77C111 74 112 71 115 66Z" fill="#F6EBD6"/><polyline points="26,99 60,169 100,117 140,169 174,99" stroke="#120F17" stroke-width="11"/><polyline points="26,99 60,169 100,117 140,169 174,99" stroke="#4C80C9" stroke-width="6"/><polyline points="26,108 60,178 100,126 140,178 174,108" stroke="#120F17" stroke-width="11"/><polyline points="26,108 60,178 100,126 140,178 174,108" stroke="#9562BE" stroke-width="6"/><polyline points="26,117 60,187 100,135 140,187 174,117" stroke="#120F17" stroke-width="11"/><polyline points="26,117 60,187 100,135 140,187 174,117" stroke="#D6453C" stroke-width="6"/><rect x="70" y="132" width="16" height="40" fill="#D9A93B"/></g></svg>
     <div><p><b>Bezalel Works</b></p><p style="color:var(--soft)">Filled with skill to make, and given the gift to teach. Exodus 35:34 to 35</p>
     <a class="wa" href="https://wa.me/27731567117?text=Moruti%2C%20in%20Gow%20One%20I%20would%20also%20like%3A%20">Tell Moruti what more you need</a><p class="lbl" style="margin:6px 0 0">The Reverend Tebogo Rachel Thobane · WhatsApp 073 156 7117</p></div>
   </div>
@@ -274,7 +275,7 @@ function door(){
  <img class="emb photo" src="${PHOTO}" width="200" height="200" alt="F.M. Gow Memorial AME Church, Daveyton">
  <h1>F.M. Gow Memorial</h1><div class="sub">African Methodist Episcopal Church · Daveyton</div>
  <blockquote>We are about God and nothing less or more.</blockquote>
- <button class="big" id="in">Come in</button>${xmOn()?`<p style="margin:16px 0 0"><a class="svy" style="border-color:#f3cf73;color:#ffe9b0" href="${XM.page}">★ Christmas Day on Zoom at 09:00</a></p>`:''}${sbOn()?`<p style="margin:16px 0 0"><a class="svy" style="border-color:#f3cf73;color:#ffe9b0" href="${SB.page}">${todayISO()>='2027-01-01'?'You are here. Cross into 2027':'Still burning. Light a candle for 2027'}</a></p>`:''}${svNow().when!=='after'?`<p style="margin:16px 0 0"><button class="svy" id="svd" style="cursor:pointer">${svNow().when==='today'?'Today':esc(SV.short)}: Holy Communion Sunday · ${SV.start}</button></p>`:''}<p style="margin:18px 0 0">${svy('Not on the roll yet? Complete the membership survey')}</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a class="svy" href="training.html">Board induction slides</a><a class="svy" href="help.html">How to use Gow One</a></p>${isApp()?'':'<button class="instd" data-inst="1"><img src="icon-192.png" alt=""><span><b>Put Gow One on my phone</b><small>One tap, with our church on the icon</small></span></button>'}</div></section><div class="pal" id="pal"></div><div class="demo" style="background:var(--d2);color:#e9cf7a">Prepared for The Reverend Tebogo Rachel Thobane<span id="ri"></span></div>`;
+ <button class="big" id="in">Come in</button>${xmOn()?`<p style="margin:16px 0 0"><a class="svy" style="border-color:#f3cf73;color:#ffe9b0" href="${XM.page}">★ Christmas Day on Zoom at 09:00</a></p>`:''}${sbOn()?`<p style="margin:16px 0 0"><a class="svy" style="border-color:#f3cf73;color:#ffe9b0" href="${SB.page}">${todayISO()>='2027-01-01'?'You are here. Cross into 2027':'Still burning. Light a candle for 2027'}</a></p>`:''}${svNow().when!=='after'?`<p style="margin:16px 0 0"><button class="svy" id="svd" style="cursor:pointer">${svNow().when==='today'?'Today':esc(SV.short)}: Holy Communion Sunday · ${SV.start}</button></p>`:''}<p style="margin:18px 0 0">${svy('Not on the roll yet? Complete the membership survey')}</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a class="svy" href="training.html">Board induction slides</a><a class="svy" href="help.html">How to use Gow One</a></p>${isApp()?'':'<button class="instd" data-inst="1"><img src="icon-192.png" alt=""><span><b>Put Gow One on my phone</b><small>One tap, with our church on the icon</small></span></button>'}</div></section><div class="pal" id="pal"></div><div class="demo" style="background:var(--d2);color:#e9cf7a">Prepared for The Reverend Tebogo Rachel Thobane<span id="ri"></span><span class="bwm"><img src="seal.svg" width="84" height="84" alt="Bezalel Works seal"><span>Bezalel Works<br>Exodus 31:3</span></span></div>`;
  $('#in').onclick=signin;if($('#svd'))$('#svd').onclick=svScreen;setPal(pal);getRoll().then(r=>{const e=$('#ri');if(e)e.textContent=' · roll updated '+fmt(r.updated)}).catch(()=>{});
 }
 /* ---- The real roll: from the membership survey ---- */
@@ -368,6 +369,7 @@ function deskReal(){const mem=PR.members.filter(m=>!m.pastor);const msg=`*Annual
  <div class="card" style="margin-top:14px"><h3>Invite those not yet on the roll</h3><p class="lbl" style="margin:0 0 10px">Send the survey to your WhatsApp groups. Members who have completed it can sign in with their mobile number and date of birth.</p><a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Share on WhatsApp</a></div>
  <div class="card"><h3>Add new responses</h3><p class="lbl" style="margin:0 0 10px">In Microsoft Forms open Responses, choose Open in Excel and save the file. Choose it here. All responses are read again, so corrections come in too.</p><input type="file" id="xf" accept=".xlsx,.xls,.csv" class="field" aria-label="Survey responses file"><div id="xo"></div></div>
  ${postCard()}
+ ${apCard()}
  <div class="card svh"><h3>Launch Gow One</h3><p class="lbl" style="margin:0 0 10px">Eight screens to show the church how to open, sign in and put Gow One on their phones, with the code to scan. Swipe or tap Next.</p><button class="btn" id="lgo">Start the launch</button></div>
  <div class="card"><h3>What more do you need?</h3><p class="lbl" style="margin:0 0 10px">Tell us which rooms would lighten the work for you and your leaders.</p><a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/27766860138?text=${encodeURIComponent('For '+CH.app+' we would also like: ')}">Send on WhatsApp</a><p class="lbl" style="margin:8px 0 0">076 686 0138</p></div>
  <p class="demo">Giving, attendance and the Finance Committee room are in the Sample rooms until your figures go in.</p>`}
@@ -662,7 +664,7 @@ function bindPhoto(){const b=$('#phb'),f=$('#phf');if(!b||!f)return;b.onclick=()
  f.onchange=async()=>{const file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Saving your photo…';try{const d=await shrink(file);const j=await apiPost({action:'setPhoto',h:me.h,img:d});if(j.ok){me.photo=d;app()}else{b.disabled=false;b.textContent=j.error||'Try again'}}catch(e){b.disabled=false;b.textContent='Try again'}}}
 
 /* ---- Stay up to date by itself ---- */
-const BUILD='202612261535';
+const BUILD='202701011945';
 async function checkNew(){try{const t=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(t&&t!==BUILD&&!$('#newv')){const d=document.createElement('button');d.id='newv';d.className='newv';d.innerHTML='<b>Gow One has something new.</b> Tap to update';d.onclick=()=>location.reload();document.body.append(d)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});setInterval(checkNew,600000);setTimeout(checkNew,4000);
 
@@ -674,7 +676,7 @@ function bindReal(){
   document.querySelectorAll('[data-bien]').forEach(b=>b.onclick=()=>{$('#body').innerHTML=bienPage();$('#body').scrollTop=0;window.scrollTo(0,0);bindReal()});
  const bb=$('#bback');if(bb)bb.onclick=()=>{$('#body').innerHTML=calTab();bindReal()};
  const ia=$('#iam');if(ia)ia.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(`I am attending the 40th Biennial Convention of the Connectional Lay Organization.\n\nUnder the African Sky\nSandton Convention Centre, Johannesburg\n8 to 11 August 2027\n\nFor the first time on African soil, hosted by the 19th Episcopal District. Come with us.\n\nF.M. Gow Memorial AME Church\n${CH.url}`),'_blank');
- const lg=$('#lgo');if(lg)lg.onclick=launch;
+ const lg=$('#lgo');if(lg)lg.onclick=launch;const apb=$('#apo');if(apb)apb.onclick=apOpen;
  const xf=$('#xf');if(xf)xf.onchange=()=>{if(xf.files[0])addResponses(xf.files[0])};
 }
 
@@ -689,6 +691,132 @@ function app(){
  bind();bindReal();bindSvc();bindEnv();bindUpd();bindDev();bindPost();bindPhoto();
  if(!warned){warned=true;const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><h3 style="color:var(--wine2);margin-bottom:8px">For members only</h3><p>What you read here belongs to Gow Memorial. Please read it in the app and keep it among the members.</p><button class="btn" id="ok">I understand</button></div>`;$('#phone').append(m);$('#ok').onclick=()=>m.remove()}
 }
+/* The appointments room · Gow One · Bezalel Works
+   Only on the pastor's Desk. Everything is locked on this phone with the pastor's key.
+   Class leaders are appointed. Stewards are nominated and the Quarterly Conference confirms them.
+   Trustees are elected by the Church Conference. */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.apr{padding-bottom:30px}.aph{display:flex;align-items:center;gap:10px;margin-bottom:12px}.aph h2{font-size:25px;color:var(--wine2)}
+.apt{display:flex;flex-wrap:wrap;gap:8px;margin:0 -4px 14px;padding:4px}.apt button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 15px;min-height:44px;font-weight:600;font-size:15px}.apt button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.api{padding:13px 0;border-top:1px solid var(--line)}.api:first-of-type{border-top:0}.api b{display:block;font-size:17px}.api .lbl{font-size:14px}
+.apw{margin:6px 0 0;font-size:14px;color:var(--warn)}.apx{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.apx button,.apx a{padding:9px 13px;font-size:15px}.apx button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.apf{display:grid;gap:8px;margin-top:6px}.apf label{font-size:14px;color:var(--soft);display:grid;gap:5px}.apv{width:92px!important}
+.aps{position:fixed;inset:0;z-index:99;background:#0c2a1b;color:#fff;overflow:auto;padding:5vmin 7vmin}.aps h2{font-size:clamp(30px,6vmin,64px);color:#f3d98a}.aps p{font-size:clamp(17px,3vmin,30px);margin:1.5vmin 0 3vmin}.aps ol{margin:0;padding:0;list-style:none;columns:2 300px;column-gap:6vmin;counter-reset:q}.aps li{counter-increment:q;break-inside:avoid;font-size:clamp(21px,4vmin,42px);padding:1.5vmin 0;border-bottom:1px solid #ffffff33}.aps li:before{content:counter(q) ".";color:#f3d98a;display:inline-block;min-width:1.9em}.aps button{display:block;margin:0 0 3vmin auto}
+</style>`);
+const APDATE = '16 January 2027', APKEY = CH.repo + '-appointments', APBLANK = () => ({ v: 1, cls: {}, stew: [], tru: [], need: '', other: [], closed: false, sent: {} });
+let AP = null, apSafe = null, apTab = 'cls', apEdit = '', apMsg = '', apQ = Promise.resolve();
+function apCard() { return `<div class="card svh"><h3>Appointments room</h3><p class="lbl" style="margin:0 0 10px">For the Church Conference on ${APDATE}. Appoint class leaders, nominate stewards and record the trustees as they are elected. Only you can open it.</p><button class="btn" id="apo">Open the room</button></div>`; }
+const apMem = () => PR.members.filter(m => !m.pastor);
+const apFind = n => { const k = String(n || '').trim().toLowerCase(); return apMem().find(m => m.name.toLowerCase() === k); };
+const apYear = m => { const y = /(\d{4})/.exec(String(m && m.ameYear || '')); return y ? +y[1] : 0; };
+const apId = () => 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+async function apOpen() {
+  const b = $('#apo'); if (b) { b.disabled = true; b.textContent = 'Opening…'; }
+  try { if (!apSafe || apSafe.pass !== me.pass) { apSafe = await RollKit.safe(me.pass, ROLL.salt); apSafe.pass = me.pass; AP = null; }
+    if (!AP) { const t = ls.get(APKEY); AP = t ? Object.assign(APBLANK(), await apSafe.unlock(JSON.parse(t))) : APBLANK(); } }
+  catch (e) { $('#body').innerHTML = `<div class="card warnc"><h3>The room did not open</h3><p>The saved list on this phone could not be opened with this key. Nothing was changed. Sign in with the key you used before.</p></div>`; return; }
+  apDraw();
+}
+function apSave() { const s = JSON.parse(JSON.stringify(AP)); apQ = apQ.then(async () => { ls.set(APKEY, JSON.stringify(await apSafe.lock(s))); if (!ls.get(APKEY)) apMsg = 'This phone is not letting the app save. Send yourself a locked copy from The record.'; }); return apQ; }
+/* What the roll says, and what Moruti may want to check. It advises; she decides. */
+function apInfo(n, kind) {
+  const m = apFind(n); if (!m) return { m: null, line: 'Not on the roll yet', warn: ['Ask for the membership survey, so that the full name and number are right.'] };
+  const w = [], y = apYear(m), now = +todayISO().slice(0, 4);
+  if (m.age != null && m.age < 18) w.push('Under 18. Office is for members of 18 and over.');
+  if (!/Full|Affiliated/i.test(m.status)) w.push(`On the roll as ${m.status}, not yet a Full Member.`);
+  if (kind === 'stew') { if (!y) w.push('The year of joining the AME Church is not given. A steward needs at least two years.'); else if (now - y < 2) w.push(`Joined the AME Church in ${y}. A steward needs at least two years.`); else if (now - y === 2) w.push(`Joined the AME Church in ${y}. Check that two full years have passed.`); }
+  const also = apHolds(m.name).filter(x => x.k !== kind).map(x => x.t); if (also.length) w.push('Also down as ' + also.join(' and ') + '.');
+  return { m, line: [m.cls || 'Class to be confirmed', m.status, y ? 'AME since ' + y : '', (m.serve || []).length ? 'Would love to serve: ' + m.serve.join(', ') : ''].filter(Boolean).join(' · '), warn: w };
+}
+function apHolds(n) { const k = String(n).toLowerCase(), o = []; Object.entries(AP.cls).forEach(([c, x]) => { if (x.n.toLowerCase() === k) o.push({ k: 'cls', t: 'class leader of ' + c }); }); AP.stew.forEach(x => { if (x.n.toLowerCase() === k) o.push({ k: 'stew', t: x.jr ? 'Junior Steward' : 'steward nominee' }); }); AP.tru.forEach(x => { if (x.n.toLowerCase() === k) o.push({ k: 'tru', t: 'trustee nominee' }); }); return o; }
+const apLines = (n, kind) => { const i = apInfo(n, kind); return `<span class="lbl">${esc(i.line)}</span>${i.warn.map(x => `<p class="apw">${esc(x)}</p>`).join('')}`; };
+const apPick = (id, label, btn) => `<form class="apf" data-f="${id}"><label>${label}<input class="field" name="n" list="aplist" autocomplete="off" placeholder="Start typing a name" required></label><button class="btn">${btn}</button></form>`;
+const apClasses = () => Object.keys(LEAD);
+/* "Sis. Motshwene" on the class list becomes the full name when only one member on the roll fits */
+function apFull(short) { const p = String(short).trim().split(/\s+/), t = p[0], s = p[p.length - 1].toLowerCase(), h = apMem().filter(m => (m.surname || '').toLowerCase() === s && (!m.title || m.title.replace('.', '').toLowerCase() === t.replace('.', '').toLowerCase())); return h.length === 1 ? h[0].name : short; }
+
+function apDraw() {
+  const nT = AP.tru.filter(x => x.elected).length, T_ = [['cls', 'Class leaders'], ['stew', 'Stewards'], ['tru', 'Trustees'], ['other', 'Other offices'], ['rec', 'The record']];
+  $('#body').innerHTML = `<div class="apr"><div class="aph"><button class="ghost" id="apb">Back</button><h2>Appointments</h2></div>
+  <div class="apt" role="group" aria-label="Parts of the room">${T_.map(([k, l]) => `<button data-at="${k}" aria-pressed="${k === apTab}">${l}</button>`).join('')}</div>
+  ${apMsg ? `<div class="card warnc"><p style="margin:0">${esc(apMsg)}</p></div>` : ''}
+  <datalist id="aplist">${apMem().map(m => `<option value="${esc(m.name)}">`).join('')}</datalist>
+  ${({ cls: apCls, stew: apStew, tru: apTru, other: apOther, rec: apRec })[apTab]()}</div>`;
+  apBind();
+}
+function apCls() {
+  const done = apClasses().filter(c => AP.cls[c]).length;
+  return `<div class="card"><h3>Class leaders are appointed by you</h3><p class="lbl" style="margin:0">${done} of ${apClasses().length} classes settled. A leader need not come from the class.</p></div>
+  <div class="card">${apClasses().map(c => { const x = AP.cls[c]; return `<div class="api"><b>${esc(c)}</b>${x ? `<div style="margin-top:3px">${esc(x.n)} ${x.stay ? '<span class="tag">Continues</span>' : '<span class="tag">New</span>'}</div>${apLines(x.n, 'cls')}` : `<span class="lbl">Now: ${esc(LEAD[c])}</span>`}
+   ${apEdit === c ? apPick('cls|' + c, 'Who will lead ' + esc(c) + '?', 'Appoint') : `<div class="apx">${x ? '' : `<button class="ghost" data-stay="${esc(c)}">${esc(LEAD[c])} continues</button>`}<button class="ghost" data-ed="${esc(c)}">${x ? 'Change' : 'Appoint another'}</button></div>`}</div>`; }).join('')}</div>`;
+}
+function apStew() {
+  const s = AP.stew.filter(x => !x.jr).length, j = AP.stew.length - s;
+  return `<div class="card"><h3>Stewards are nominated by you</h3><p class="lbl" style="margin:0">The Quarterly Conference confirms them. The Board has 3 to 19 stewards.</p><div class="grid2" style="margin-top:10px"><div class="stat"><span class="lbl">Stewards</span><b>${s}</b></div><div class="stat"><span class="lbl">Junior Stewards</span><b>${j}</b></div></div>${s > 19 ? '<p class="apw">More than 19 stewards. The Discipline allows up to 19.</p>' : ''}</div>
+  <div class="card">${apPick('stew', 'Nominate a steward', 'Add')}</div>
+  ${AP.stew.length ? `<div class="card">${AP.stew.map((x, i) => `<div class="api"><b>${i + 1}. ${esc(x.n)}</b>${apLines(x.n, 'stew')}<div class="apx"><button class="ghost" data-jr="${x.id}" aria-pressed="${!!x.jr}">Junior Steward</button><button class="ghost" data-rm="stew|${x.id}">Remove</button></div></div>`).join('')}</div>` : ''}`;
+}
+function apTru() {
+  const need = +AP.need || 0, el = AP.tru.filter(x => x.elected).length, rows = [...AP.tru];
+  const ask = rows.filter(x => !x.consent).length, w = [];
+  if (need && rows.length < need * 2) w.push(`The Discipline asks for twice as many nominees: ${need * 2} for ${need} places. You have ${rows.length}.`);
+  if (ask) w.push(ask === 1 ? '1 nominee has not agreed yet.' : ask + ' nominees have not agreed yet.');
+  if (need && el > need) w.push(`${el} are marked as elected, but only ${need} are to be elected.`);
+  const v = rows.filter(x => x.votes !== '' && x.votes != null).map(x => +x.votes).sort((a, b) => b - a); if (need && v.length > need && v[need - 1] === v[need]) w.push(`There is a tie at ${v[need]} votes for the last place. The Conference must decide it.`);
+  return `<div class="card"><h3>Trustees are elected by the Church Conference</h3><label class="lbl" style="display:grid;gap:5px">How many trustees will be elected?<input class="field apv" id="apn" inputmode="numeric" value="${esc(AP.need)}"></label><div class="grid2" style="margin-top:10px"><div class="stat"><span class="lbl">Nominees</span><b>${rows.length}</b></div><div class="stat"><span class="lbl">Elected</span><b>${el}${need ? ' of ' + need : ''}</b></div></div>${w.map(x => `<p class="apw">${esc(x)}</p>`).join('')}</div>
+  <div class="card">${apPick('tru', 'Add a nominee', 'Add')}</div>
+  ${rows.length ? `<div class="card"><button class="btn" id="apshow" style="width:100%">Show the nominees on the screen</button><p class="lbl" style="margin:8px 0 0">Names only, in the order you added them. No votes are shown.</p></div><div class="card">${rows.map((x, i) => `<div class="api"><b>${i + 1}. ${esc(x.n)}</b>${apLines(x.n, 'tru')}<div class="apx"><button class="ghost" data-cn="${x.id}" aria-pressed="${!!x.consent}">${x.consent ? 'Has agreed' : 'Agreed?'}</button><label class="lbl" style="display:flex;align-items:center;gap:7px">Votes<input class="field apv" data-vt="${x.id}" inputmode="numeric" value="${esc(x.votes == null ? '' : x.votes)}"></label><button class="ghost" data-el="${x.id}" aria-pressed="${!!x.elected}">${x.elected ? 'Elected' : 'Mark elected'}</button><button class="ghost" data-rm="tru|${x.id}">Remove</button></div></div>`).join('')}</div>` : ''}`;
+}
+const APHOW = ['Appointed', 'Nominated', 'Elected'];
+function apOther() { return `<div class="card"><h3>Other offices</h3><form class="apf" data-f="other"><label>Office<input class="field" name="o" required placeholder="For example: Director of Christian Education"></label><label>Name<input class="field" name="n" list="aplist" autocomplete="off" required placeholder="Start typing a name"></label><label>How<select name="h">${APHOW.map(h => `<option>${h}</option>`).join('')}</select></label><button class="btn">Add</button></form></div>
+  ${AP.other.length ? `<div class="card">${AP.other.map(x => `<div class="api"><b>${esc(x.n)}</b><span>${esc(x.o)}</span> <span class="tag">${esc(x.h)}</span><br>${apLines(x.n, 'other')}<div class="apx"><button class="ghost" data-rm="other|${x.id}">Remove</button></div></div>`).join('')}</div>` : ''}`; }
+function apPeople() {
+  const o = []; apClasses().forEach(c => { const x = AP.cls[c]; if (x) o.push({ id: 'c' + c, n: x.n, how: x.stay ? 'continues' : 'appointed', t: 'Class Leader of ' + c }); });
+  AP.stew.forEach(x => o.push({ id: x.id, n: x.n, how: x.jr ? 'appointed' : 'nominated', t: x.jr ? 'Junior Steward' : 'Steward' }));
+  AP.tru.filter(x => x.elected).forEach(x => o.push({ id: x.id, n: x.n, how: 'elected', t: 'Trustee' }));
+  AP.other.forEach(x => o.push({ id: x.id, n: x.n, how: x.h.toLowerCase(), t: x.o })); return o;
+}
+function apText() {
+  const P = [], sec = (t, a) => { if (a.length) P.push('*' + t + '*\n' + a.map((x, i) => (i + 1) + '. ' + x).join('\n')); };
+  sec('Class Leaders, appointed', apClasses().filter(c => AP.cls[c]).map(c => c + ': ' + AP.cls[c].n));
+  sec('Stewards, nominated for the Quarterly Conference to confirm', AP.stew.filter(x => !x.jr).map(x => x.n)); sec('Junior Stewards', AP.stew.filter(x => x.jr).map(x => x.n));
+  sec('Trustees, elected by the Church Conference', AP.tru.filter(x => x.elected).map(x => x.n)); sec('Other offices', AP.other.map(x => x.o + ': ' + x.n + ' (' + x.h.toLowerCase() + ')'));
+  return `*${CH.church} AME Church, ${CH.place}*\nChurch Conference, ${APDATE}\n\n` + (P.join('\n\n') || 'Nothing recorded yet.') + `\n\n${CH.pastor}\nPastor`;
+}
+function apNote(p) {
+  const L = { continues: `Thank you for your service. You continue as *${p.t}* at ${CH.church}.`, appointed: `You have been appointed as *${p.t}* at ${CH.church}.`, nominated: `You have been nominated as *${p.t}* at ${CH.church}. The Quarterly Conference will be asked to confirm you.`, elected: `The Church Conference has elected you as *${p.t}* at ${CH.church}.` };
+  return `Greetings ${p.n}\n\n${L[p.how]}\n\n"Moreover it is required in stewards, that a man be found faithful." 1 Corinthians 4:2\n\nMay God strengthen you as you serve Him and His people.\n\n${CH.pastor}\nPastor`;
+}
+function apRec() {
+  const ppl = apPeople(), left = apClasses().filter(c => !AP.cls[c]);
+  return `<div class="card"><h3>The record</h3>${left.length ? `<p class="apw" style="margin-top:0">${left.length === 1 ? '1 class is' : left.length + ' classes are'} not settled: ${esc(left.join(', '))}.</p>` : ''}<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(apText()).replace(/\*([^*\n]+)\*/g, '<b>$1</b>')}</div><div class="apx"><button class="btn" id="apcp">Copy the record</button><button class="ghost" id="appr">Print</button></div></div>
+  <div class="card"><h3>Messages to those who will serve</h3>${AP.closed ? `<p class="lbl" style="margin:0">Each button opens WhatsApp with the message ready. You press send.</p>${ppl.map(p => { const m = apFind(p.n), w = m && (m.whatsapp || m.mobile); return `<div class="api"><b>${esc(p.n)}</b><span class="lbl">${esc(p.t)}${w ? '' : ' · no number on the roll, choose the person in WhatsApp'}</span><div class="apx"><a class="ghost" target="_blank" rel="noopener" data-sn="${esc(p.id)}" href="https://wa.me/${w ? '27' + w.slice(1) : ''}?text=${encodeURIComponent(apNote(p))}">${AP.sent[p.id] ? 'Opened ✓ open again' : 'Open WhatsApp'}</a></div></div>`; }).join('') || '<p>Nobody is recorded yet.</p>'}<div class="apx"><button class="ghost" id="apcl">Lock the messages again</button></div>` : `<p class="lbl" style="margin:0 0 10px">Locked until the Church Conference has closed, so that nobody hears it before the day.</p><button class="btn" id="apcl">The Church Conference has closed</button>`}</div>
+  <div class="card"><h3>Keep a locked copy</h3><p class="lbl" style="margin:0 0 10px">The room is saved on this phone only. Save a copy before the day, in case the phone is lost. It opens only with your key.</p><div class="apx"><button class="ghost" id="apdl">Save a locked copy</button><label class="ghost" style="cursor:pointer">Open a locked copy<input type="file" id="apup" accept=".json,application/json" hidden></label></div></div>`;
+}
+function apBind() {
+  const on = (q, f) => document.querySelectorAll(q).forEach(b => b.onclick = () => f(b)), go = async () => { const y = $('#body').scrollTop; apMsg = ''; await apSave(); apDraw(); $('#body').scrollTop = y; };
+  const by = (k, id) => AP[k].find(x => x.id === id);
+  on('#apb', () => { apEdit = ''; apMsg = ''; app(); }); on('[data-at]', b => { apTab = b.dataset.at; apEdit = ''; apMsg = ''; apDraw(); $('#body').scrollTop = 0; });
+  on('[data-ed]', b => { const y = $('#body').scrollTop; apEdit = b.dataset.ed; apDraw(); $('#body').scrollTop = y; const i = $('.apf input'); if (i) i.focus({ preventScroll: true }); });
+  on('[data-stay]', b => { AP.cls[b.dataset.stay] = { n: apFull(LEAD[b.dataset.stay]), stay: true }; go(); });
+  document.querySelectorAll('[data-f]').forEach(f => f.onsubmit = e => {
+    e.preventDefault(); const [k, c] = f.dataset.f.split('|'), raw = f.n.value.replace(/\s+/g, ' ').trim(); if (!raw) return; const n = (apFind(raw) || { name: raw }).name;
+    if (k === 'cls') { AP.cls[c] = { n, stay: n === apFull(LEAD[c]) }; apEdit = ''; return go(); }
+    if (k === 'other') { AP.other.push({ id: apId(), o: f.o.value.trim(), n, h: f.h.value }); return go(); }
+    if (AP[k].some(x => x.n.toLowerCase() === n.toLowerCase())) { apMsg = n + ' is already on this list.'; return apDraw(); }
+    AP[k].push({ id: apId(), n, votes: '' }); go();
+  });
+  on('[data-jr]', b => { const x = by('stew', b.dataset.jr); x.jr = !x.jr; go(); }); on('[data-cn]', b => { const x = by('tru', b.dataset.cn); x.consent = !x.consent; go(); }); on('[data-el]', b => { const x = by('tru', b.dataset.el); x.elected = !x.elected; go(); });
+  on('[data-rm]', b => { if (b.dataset.sure) { const [k, id] = b.dataset.rm.split('|'); AP[k] = AP[k].filter(x => x.id !== id); return go(); } b.dataset.sure = 1; b.textContent = 'Tap again to remove'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Remove'; }, 4000); });
+  const num = i => i.value.replace(/\D/g, ''); const nd = $('#apn'); if (nd) nd.onchange = () => { AP.need = num(nd); go(); }; document.querySelectorAll('[data-vt]').forEach(i => i.onchange = () => { by('tru', i.dataset.vt).votes = num(i); go(); });
+  on('#apcl', () => { AP.closed = !AP.closed; go(); }); document.querySelectorAll('[data-sn]').forEach(a => a.onclick = () => { AP.sent[a.dataset.sn] = 1; apSave(); a.textContent = 'Opened ✓ open again'; });
+  on('#apcp', async b => { try { await navigator.clipboard.writeText(apText()); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Could not copy. Hold the text to select it.'; } });
+  on('#appr', () => { const w = window.open('', '_blank'); if (!w) { apMsg = 'The phone blocked the print page. Copy the record instead.'; return apDraw(); } w.document.write(`<title>Church Conference record</title><style>@page{size:A4;margin:20mm}body{font:12pt/1.55 Georgia,serif;white-space:pre-wrap;color:#111}</style>${esc(apText()).replace(/\*([^*\n]+)\*/g, '<b>$1</b>')}`); w.document.close(); w.print(); });
+  on('#apshow', () => { const d = document.createElement('div'); d.className = 'aps'; d.innerHTML = `<button class="btn">Close</button><h2>Nominees for the Trustee Board</h2><p>${esc(CH.church)} · Church Conference, ${APDATE}${AP.need ? ' · ' + esc(AP.need) + ' to be elected' : ''}</p><ol>${AP.tru.map(x => `<li>${esc(x.n)}</li>`).join('')}</ol>`; document.body.append(d); d.querySelector('button').onclick = () => d.remove(); });
+  on('#apdl', async () => { await apSave(); const u = URL.createObjectURL(new Blob([JSON.stringify({ gowAppointments: 1, box: JSON.parse(ls.get(APKEY) || 'null') || await apSafe.lock(AP) })], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = 'Gow One appointments ' + todayISO() + ' locked.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 9000); });
+  const up = $('#apup'); if (up) up.onchange = async () => { try { const j = JSON.parse(await up.files[0].text()); if (!j.gowAppointments) throw 0; const o = Object.assign(APBLANK(), await apSafe.unlock(j.box)); if (apPeople().length + AP.tru.length && !confirm('This replaces the list now on this phone. Continue?')) return; AP = o; go(); } catch (e) { apMsg = 'That file did not open. It must be a locked copy from this room, saved with the same key.'; apDraw(); } };
+}
+
 function home(){return `
  <div class="card"><div class="lbl">Sunday, 13 December · sample</div><h3 style="font-size:24px;margin-top:4px">This is the day that the Lord has made</h3>
  <div class="row"><span>Worship led by</span><b>Sons of Allen</b></div><div class="row"><span>Attire</span><b>Church uniform</b></div><div class="row"><span>We pray for</span><b>Class 5 and the sick</b></div></div>
